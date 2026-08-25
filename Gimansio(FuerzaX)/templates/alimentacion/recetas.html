@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+    <div class="login-container register-container">
+
+        <div class="icon">
+        </div>
+
+        <h2>Crear Cuenta</h2>
+
+        <form method="POST">
+
+            <div class="input-box">
+                <label>Nombres</label>
+                <input type="text" name="nombres" placeholder="Ingrese sus nombres" required>
+            </div>
+
+            <div class="input-box">
+                <label>Apellidos</label>
+                <input type="text" name="apellidos" placeholder="Ingrese sus apellidos" required>
+            </div>
+
+            <div class="input-box">
+                <label>Correo Electrónico</label>
+                <input type="email" name="correo" placeholder="Ingrese su correo" required>
+            </div>
+
+            <div class="input-box">
+                <label>Número de Teléfono</label>
+                <input type="tel" name="telefono" placeholder="Ingrese su número" required>
+            </div>
+
+            <div class="input-box">
+                <label>Contraseña</label>
+                <input type="password" name="password" placeholder="Ingrese una contraseña" required>
+            </div>
+
+            <div class="input-box">
+                <label>Confirmar Contraseña</label>
+                <input type="password" name="confirmar_password" placeholder="Confirme la contraseña" required>
+            </div>
+
+            <div class="input-box">
+                <label>Registrarse como</label>
+
+                <select name="rol" required>
+                    <option value="">Seleccione una opción</option>
+                    <option value="Aprendiz">Aprendiz</option>
+                    <option value="Tutor">Tutor</option>
+                </select>
+            </div>
+
+            <button type="submit">
+                REGISTRARSE
+            </button>
+
+            <div class="register">
+                ¿Ya tienes cuenta?
+                <a href="/">
+                    Iniciar sesión
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

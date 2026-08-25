@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Editar Plan | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">NUTRICIÓN</span>
+
+    <h1>Editar Plan Alimenticio</h1>
+
+    <p>Actualiza la información del plan.</p>
+
+</div>
+
+<div class="dashboard-panel form-panel">
+
+    <form method="POST" class="nutrition-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="nombre">Nombre del plan</label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    value="{{ plan.nombre }}"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="calorias">Calorías diarias</label>
+
+                <input
+                    type="number"
+                    id="calorias"
+                    name="calorias"
+                    min="0"
+                    value="{{ plan.calorias or '' }}">
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="descripcion">Descripción</label>
+
+            <textarea
+                id="descripcion"
+                name="descripcion"
+                rows="5">{{ plan.descripcion or '' }}</textarea>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a
+                href="/tutor/alimentacion/{{ plan.id_plan }}"
+                class="secondary-btn">
+
+                Cancelar
+
+            </a>
+
+            <button type="submit" class="primary-btn">
+
+                <i class="fas fa-save"></i>
+                Guardar cambios
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

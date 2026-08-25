@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Conversación | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        COMUNICACIÓN
+    </span>
+
+    <h1>
+        {{ contacto.nombres }}
+        {{ contacto.apellidos }}
+    </h1>
+
+    <p>
+        Conversación privada dentro de FuerzaX.
+    </p>
+
+</div>
+
+<div class="dashboard-panel chat-container">
+
+    <div class="chat-header">
+
+        <div class="chat-user-avatar">
+
+            {% if contacto.nombres %}
+            {{ contacto.nombres[0] | upper }}
+            {% else %}
+            U
+            {% endif %}
+
+        </div>
+
+        <div>
+
+            <strong>
+                {{ contacto.nombres }}
+                {{ contacto.apellidos }}
+            </strong>
+
+            <span>
+                Conversación privada
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="chat-messages">
+
+        {% if mensajes %}
+
+        {% for mensaje in mensajes %}
+
+        <div class="
+                    chat-message-wrapper
+                    {% if mensaje.id_remitente == id_actual %}
+                        chat-sent-wrapper
+                    {% else %}
+                        chat-received-wrapper
+                    {% endif %}
+                ">
+
+            <div class="
+                        chat-message
+                        {% if mensaje.id_remitente == id_actual %}
+                            sent
+                        {% else %}
+                            received
+                        {% endif %}
+                    ">
+
+                <p>
+                    {{ mensaje.contenido }}
+                </p>
+
+                <small>
+                    {{ mensaje.fecha_envio }}
+                </small>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <div class="empty-state chat-empty">
+
+            <div class="empty-icon">
+                <i class="fas fa-comments"></i>
+            </div>
+
+            <h3>
+                No hay mensajes
+            </h3>
+
+            <p>
+                Envía el primer mensaje de la conversación.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <form method="POST" action="/mensajes/{{ id_contacto }}" class="chat-form">
+
+        <textarea name="contenido" rows="2" maxlength="1000" placeholder="Escribe un mensaje..."
+            aria-label="Escribir mensaje" required></textarea>
+
+        <button type="submit" class="primary-btn chat-send-btn">
+
+            <i class="fas fa-paper-plane"></i>
+
+            Enviar
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,153 @@
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Motos de Alto Cilindraje</title>
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/Login.css') }}">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/moto.jpg') }}">
+    </head>
+    <body>
+
+        <header>
+            <h1>MOTOS DE ALTO CILINDRAJE</h1>
+            <p>Las motocicletas más potentes y exclusivas del mundo</p>
+        </header>
+
+        <nav>
+            <a href="#deportivas">Deportivas</a>
+            <a href="#naked">Naked</a>
+            <a href="#touring">Touring</a>
+            <a href="#adventure">Adventure</a>
+        </nav>
+
+        <main>
+
+            <section id="deportivas">
+                <h2>Deportivas</h2>
+
+                <div class="contenedor">
+
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/YZF.jpg') }}" alt="Yamaha YZF-R1">
+                        <h3>Yamaha YZF-R1</h3>
+                        <p>998 cc - 200 HP</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/kawasaki-ninja.jpg') }}" alt="Kawasaki Ninja H2">
+                        <h3>Kawasaki Ninja H2</h3>
+                        <p>998 cc - 231 HP</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/bmw-s1000-3.jpg') }}" alt="BMW S1000RR">
+                        <h3>BMW S1000RR</h3>
+                        <p>999 cc - 210 HP</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="naked">
+                <h2>Naked</h2>
+
+                <div class="contenedor">
+
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/ducati.jpg') }}" alt="Ducati Streetfighter V4">
+                        <h3>Ducati Streetfighter V4</h3>
+                        <p>1103 cc - 208 HP</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/ktm 1290.png') }}" alt="KTM 1290 Super Duke">
+                        <h3>KTM 1290 Super Duke</h3>
+                        <p>1301 cc - 180 HP</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/Mt10_negra.png') }}" alt="Yamaha MT-10">
+                        <h3>Yamaha MT-10</h3>
+                        <p>998 cc - 165 HP</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="touring">
+                <h2>Touring</h2>
+
+                <div class="contenedor">
+
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/honda wing.jpg') }}" alt="Honda Gold Wing">
+                        <h3>Honda Gold Wing</h3>
+                        <p>1833 cc</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/bmw k.jpg') }}" alt="BMW K1600 GTL">
+                        <h3>BMW K1600 GTL</h3>
+                        <p>1649 cc</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/davidson.jpg') }}" alt="Harley Davidson Road Glide">
+                        <h3>Harley-Davidson Road Glide</h3>
+                        <p>1868 cc</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="adventure">
+                <h2>Adventure</h2>
+
+                <div class="contenedor">
+
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/bmw k.jpg') }}" alt="BMW R1250 GS">
+                        <h3>BMW R1250 GS</h3>
+                        <p>1254 cc</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/africa.jpg') }}" alt="Africa Twin">
+                        <h3>Africa Twin</h3>
+                        <p>1084 cc</p>
+                    </div>
+
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/ktm 1290.png') }}" alt="KTM 1290 Adventure">
+                        <h3>KTM 1290 Adventure</h3>
+                        <p>1301 cc</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="video-motos">
+
+                <h2>Las 5 motos mas rapidas del mundo</h2>
+
+                <video controls>
+                    <source src="{{ url_for('static', filename='videos/motos_rapidas.mp4') }}" type="video/mp4">
+                </video>
+
+            </section>
+            <a href ="{{url_for('logout')}}" class ="logout-btn" >Cerrar Seccion</a>
+        </main>
+     
+
+
+    </body>
+    <footer>
+        <p>&copy; 2026 Mundo de las Motos de Alto Cilindraje</p>
+    </footer>
+</html>
+
+
+
+

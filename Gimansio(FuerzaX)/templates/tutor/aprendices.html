@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Mis Aprendices | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        GESTIÓN DE APRENDICES
+    </span>
+
+    <h1>
+        Mis Aprendices
+    </h1>
+
+    <p>
+        Consulta los aprendices que aceptaron tu invitación.
+    </p>
+
+</div>
+
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Aprendices vinculados
+            </h2>
+
+            <p>
+                Personas que actualmente reciben tu acompañamiento.
+            </p>
+
+        </div>
+
+
+        <div class="card-actions">
+
+            <a href="/tutor/invitar-aprendiz" class="primary-btn">
+
+                <i class="fas fa-user-plus"></i>
+
+                Invitar aprendiz
+
+            </a>
+
+
+            <a href="/tutor/historial-vinculaciones" class="secondary-btn">
+
+                <i class="fas fa-clock-rotate-left"></i>
+
+                Historial
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    {% if aprendices %}
+
+    <div class="learners-list">
+
+        {% for aprendiz in aprendices %}
+
+        <div class="learner-row">
+
+            <div class="learner-avatar">
+
+                {% if aprendiz.nombres %}
+                {{ aprendiz.nombres[0] | upper }}
+                {% else %}
+                A
+                {% endif %}
+
+            </div>
+
+
+            <div class="learner-info">
+
+                <strong>
+
+                    {{ aprendiz.nombres }}
+                    {{ aprendiz.apellidos }}
+
+                </strong>
+
+
+                <span>
+                    {{ aprendiz.correo }}
+                </span>
+
+
+                {% if aprendiz.telefono %}
+
+                <span>
+                    {{ aprendiz.telefono }}
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <a href="/tutor/aprendices/{{ aprendiz.id_usuario }}" class="secondary-btn">
+
+                <i class="fas fa-eye"></i>
+
+                Ver perfil
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+
+            <i class="fas fa-users"></i>
+
+        </div>
+
+
+        <h3>
+            Aún no tienes aprendices vinculados
+        </h3>
+
+
+        <p>
+            Cuando un aprendiz acepte tu invitación,
+            aparecerá aquí.
+        </p>
+
+
+        <div class="card-actions">
+
+            <a href="/tutor/invitar-aprendiz" class="primary-btn">
+
+                <i class="fas fa-user-plus"></i>
+
+                Invitar aprendiz
+
+            </a>
+
+
+            <a href="/tutor/historial-vinculaciones" class="secondary-btn">
+
+                <i class="fas fa-clock-rotate-left"></i>
+
+                Historial
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

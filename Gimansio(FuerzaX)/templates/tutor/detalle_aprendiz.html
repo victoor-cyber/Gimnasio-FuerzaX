@@ -1,0 +1,474 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Detalle del Aprendiz | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        APRENDIZ
+    </span>
+
+    <h1>
+        {{ aprendiz.nombres }} {{ aprendiz.apellidos }}
+    </h1>
+
+    <p>
+        Consulta su información, progreso, rutinas y alimentación.
+    </p>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- INFORMACIÓN -->
+<!-- ========================= -->
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Información personal</h2>
+            <p>Datos registrados por el aprendiz.</p>
+        </div>
+
+        <a href="/mensajes/{{ aprendiz.id_usuario }}" class="secondary-btn">
+            <i class="fas fa-comments"></i>
+            Mensaje
+        </a>
+
+    </div>
+
+
+    <div class="profile-data">
+
+        <div>
+            <span>Correo</span>
+            <strong>{{ aprendiz.correo }}</strong>
+        </div>
+
+        <div>
+            <span>Teléfono</span>
+
+            <strong>
+                {% if aprendiz.telefono %}
+                {{ aprendiz.telefono }}
+                {% else %}
+                No registrado
+                {% endif %}
+            </strong>
+        </div>
+
+        <div>
+            <span>Edad</span>
+
+            <strong>
+                {% if aprendiz.edad %}
+                {{ aprendiz.edad }} años
+                {% else %}
+                No registrada
+                {% endif %}
+            </strong>
+        </div>
+
+        <div>
+            <span>Sexo</span>
+
+            <strong>
+                {{ aprendiz.sexo or "No registrado" }}
+            </strong>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- PERFIL FÍSICO -->
+<!-- ========================= -->
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Perfil físico</h2>
+            <p>Información física y objetivo del aprendiz.</p>
+        </div>
+
+    </div>
+
+
+    <div class="profile-data">
+
+        <div>
+            <span>Estatura</span>
+
+            <strong>
+                {% if aprendiz.estatura %}
+                {{ aprendiz.estatura }} cm
+                {% else %}
+                No registrada
+                {% endif %}
+            </strong>
+        </div>
+
+
+        <div>
+            <span>Peso actual</span>
+
+            <strong>
+                {% if aprendiz.peso_actual %}
+                {{ aprendiz.peso_actual }} kg
+                {% else %}
+                No registrado
+                {% endif %}
+            </strong>
+        </div>
+
+
+        <div>
+            <span>Peso objetivo</span>
+
+            <strong>
+                {% if aprendiz.peso_objetivo %}
+                {{ aprendiz.peso_objetivo }} kg
+                {% else %}
+                No registrado
+                {% endif %}
+            </strong>
+        </div>
+
+
+        <div>
+            <span>Nivel</span>
+
+            <strong>
+                {{ aprendiz.nivel or "No registrado" }}
+            </strong>
+        </div>
+
+
+        <div>
+            <span>Objetivo</span>
+
+            <strong>
+                {{ aprendiz.objetivo or "No registrado" }}
+            </strong>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- ASIGNACIONES -->
+<!-- ========================= -->
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Entrenamiento y alimentación</h2>
+            <p>Administra lo que tiene asignado este aprendiz.</p>
+        </div>
+
+    </div>
+
+
+    <div class="card-actions">
+
+        <a href="/tutor/aprendices/{{ aprendiz.id_usuario }}/asignar-rutina" class="primary-btn">
+            <i class="fas fa-dumbbell"></i>
+            Asignar rutina
+        </a>
+
+
+        <a href="/tutor/aprendices/{{ aprendiz.id_usuario }}/asignar-plan" class="primary-btn">
+            <i class="fas fa-utensils"></i>
+            Asignar plan
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- RUTINAS ACTIVAS -->
+<!-- ========================= -->
+
+{% if rutinas_activas %}
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Rutinas activas</h2>
+        </div>
+
+    </div>
+
+
+    <div class="cards-grid">
+
+        {% for rutina in rutinas_activas %}
+
+        <div class="content-card">
+
+            <h3>
+                {{ rutina.nombre }}
+            </h3>
+
+            {% if rutina.descripcion %}
+            <p>
+                {{ rutina.descripcion }}
+            </p>
+            {% endif %}
+
+
+            <div class="card-actions">
+
+                <a href="/tutor/rutinas/{{ rutina.id_rutina }}" class="secondary-btn">
+                    <i class="fas fa-eye"></i>
+                    Ver
+                </a>
+
+
+                <form method="POST"
+                    action="/tutor/aprendices/{{ aprendiz.id_usuario }}/rutinas/{{ rutina.id_asignacion_rutina }}/finalizar"
+                    onsubmit="return confirm('¿Finalizar esta rutina para el aprendiz?');">
+
+                    <button type="submit" class="danger-btn">
+                        Finalizar
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- ========================= -->
+<!-- PLANES ACTIVOS -->
+<!-- ========================= -->
+
+{% if planes_activos %}
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Planes alimenticios activos</h2>
+        </div>
+
+    </div>
+
+
+    <div class="cards-grid">
+
+        {% for plan in planes_activos %}
+
+        <div class="content-card">
+
+            <h3>
+                {{ plan.nombre }}
+            </h3>
+
+            {% if plan.descripcion %}
+            <p>
+                {{ plan.descripcion }}
+            </p>
+            {% endif %}
+
+
+            <div class="card-actions">
+
+                <a href="/tutor/alimentacion/{{ plan.id_plan }}" class="secondary-btn">
+                    <i class="fas fa-eye"></i>
+                    Ver
+                </a>
+
+
+                <form method="POST"
+                    action="/tutor/aprendices/{{ aprendiz.id_usuario }}/planes/{{ plan.id_asignacion_plan }}/finalizar"
+                    onsubmit="return confirm('¿Finalizar este plan alimenticio para el aprendiz?');">
+
+                    <button type="submit" class="danger-btn">
+                        Finalizar
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- ========================= -->
+<!-- PROGRESO -->
+<!-- ========================= -->
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Progreso</h2>
+            <p>Registros realizados por el aprendiz.</p>
+        </div>
+
+    </div>
+
+
+    {% if progresos %}
+
+    <div class="tutor-progress-list">
+
+        {% for progreso in progresos %}
+
+        <div class="tutor-progress-card">
+
+            <div class="progress-card-header">
+
+                <strong>
+                    {{ progreso.fecha }}
+                </strong>
+
+            </div>
+
+
+            <div class="progress-measures">
+
+                {% if progreso.peso %}
+                <div>
+                    <span>Peso</span>
+                    <strong>{{ progreso.peso }} kg</strong>
+                </div>
+                {% endif %}
+
+                {% if progreso.cintura %}
+                <div>
+                    <span>Cintura</span>
+                    <strong>{{ progreso.cintura }} cm</strong>
+                </div>
+                {% endif %}
+
+                {% if progreso.pecho %}
+                <div>
+                    <span>Pecho</span>
+                    <strong>{{ progreso.pecho }} cm</strong>
+                </div>
+                {% endif %}
+
+                {% if progreso.brazo %}
+                <div>
+                    <span>Brazo</span>
+                    <strong>{{ progreso.brazo }} cm</strong>
+                </div>
+                {% endif %}
+
+                {% if progreso.pierna %}
+                <div>
+                    <span>Pierna</span>
+                    <strong>{{ progreso.pierna }} cm</strong>
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            <i class="fas fa-chart-line"></i>
+        </div>
+
+        <h3>
+            Sin registros de progreso
+        </h3>
+
+        <p>
+            El aprendiz todavía no ha registrado progreso.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- ========================= -->
+<!-- FINALIZAR VÍNCULO -->
+<!-- ========================= -->
+
+<div class="dashboard-panel danger-zone">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Finalizar vinculación
+            </h2>
+
+            <p>
+                El aprendiz dejará de estar vinculado contigo.
+                Su historial no será eliminado.
+            </p>
+
+        </div>
+
+
+        <form method="POST" action="/tutor/aprendices/{{ aprendiz.id_usuario }}/finalizar-vinculo"
+            onsubmit="return confirm('¿Seguro que deseas finalizar la vinculación con este aprendiz? Sus rutinas y planes activos también serán finalizados.');">
+
+            <button type="submit" class="danger-btn">
+
+                <i class="fas fa-user-xmark"></i>
+
+                Finalizar vinculación
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

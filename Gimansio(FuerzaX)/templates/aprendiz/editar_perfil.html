@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Editar Perfil | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        MI CUENTA
+    </span>
+
+    <h1>Editar Perfil</h1>
+
+    <p>
+        Actualiza tu información personal y física.
+    </p>
+
+</div>
+
+
+<div class="dashboard-panel form-panel">
+
+    <form method="POST" action="/aprendiz/perfil/editar" enctype="multipart/form-data" class="settings-form">
+
+        <div class="form-group">
+
+            <label for="foto_perfil">
+                Foto de perfil
+            </label>
+
+            {% if usuario.foto_perfil %}
+
+            <div class="current-profile-photo">
+
+                <img src="{{ url_for('static', filename='img/perfiles/' ~ usuario.foto_perfil) }}" alt="Foto actual">
+
+            </div>
+
+            {% endif %}
+
+            <input type="file" id="foto_perfil" name="foto_perfil" accept=".png,.jpg,.jpeg,.webp">
+
+            <small>
+                Formatos permitidos: PNG, JPG, JPEG o WEBP.
+            </small>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="nombres">
+                    Nombres
+                </label>
+
+                <input type="text" id="nombres" name="nombres" value="{{ usuario.nombres }}" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="apellidos">
+                    Apellidos
+                </label>
+
+                <input type="text" id="apellidos" name="apellidos" value="{{ usuario.apellidos }}" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="correo">
+                    Correo
+                </label>
+
+                <input type="email" id="correo" value="{{ usuario.correo }}" disabled>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="telefono">
+                    Teléfono
+                </label>
+
+                <input type="tel" id="telefono" name="telefono" value="{{ usuario.telefono or '' }}">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="edad">
+                    Edad
+                </label>
+
+                <input type="number" id="edad" name="edad" min="10" max="100"
+                    value="{{ perfil_fisico.edad if perfil_fisico else '' }}">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="sexo">
+                    Sexo
+                </label>
+
+                <select id="sexo" name="sexo">
+
+                    <option value="">
+                        Seleccionar
+                    </option>
+
+                    <option value="Masculino" {% if perfil_fisico and perfil_fisico.sexo=="Masculino" %} selected {%
+                        endif %}>
+                        Masculino
+                    </option>
+
+                    <option value="Femenino" {% if perfil_fisico and perfil_fisico.sexo=="Femenino" %} selected {% endif
+                        %}>
+                        Femenino
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="estatura">
+                    Estatura en metros
+                </label>
+
+                <input type="number" id="estatura" name="estatura" step="0.01" min="0"
+                    value="{{ perfil_fisico.estatura if perfil_fisico else '' }}">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="peso_actual">
+                    Peso actual en kg
+                </label>
+
+                <input type="number" id="peso_actual" name="peso_actual" step="0.01" min="0"
+                    value="{{ perfil_fisico.peso_actual if perfil_fisico else '' }}">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="peso_objetivo">
+                    Peso objetivo en kg
+                </label>
+
+                <input type="number" id="peso_objetivo" name="peso_objetivo" step="0.01" min="0"
+                    value="{{ perfil_fisico.peso_objetivo if perfil_fisico else '' }}">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="nivel">
+                    Nivel
+                </label>
+
+                <select id="nivel" name="nivel">
+
+                    <option value="">
+                        Seleccionar
+                    </option>
+
+                    {% for nivel in [
+                    "Principiante",
+                    "Intermedio",
+                    "Avanzado"
+                    ] %}
+
+                    <option value="{{ nivel }}" {% if perfil_fisico and perfil_fisico.nivel==nivel %} selected {% endif
+                        %}>
+                        {{ nivel }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="objetivo">
+                    Objetivo
+                </label>
+
+                <select id="objetivo" name="objetivo">
+
+                    <option value="">
+                        Seleccionar
+                    </option>
+
+                    {% for objetivo in [
+                    "Perder Grasa",
+                    "Ganar Masa Muscular",
+                    "Mantener Peso",
+                    "Mejorar Resistencia"
+                    ] %}
+
+                    <option value="{{ objetivo }}" {% if perfil_fisico and perfil_fisico.objetivo==objetivo %} selected
+                        {% endif %}>
+                        {{ objetivo }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <a href="/aprendiz/perfil" class="secondary-btn">
+                Cancelar
+            </a>
+
+            <button type="submit" class="primary-btn">
+
+                <i class="fas fa-save"></i>
+
+                Guardar cambios
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

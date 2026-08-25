@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Artículos | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<span class="section-label">
+    BIBLIOTECA
+</span>
+
+<h1>Artículos</h1>
+
+<p>
+    Contenido publicado por tu tutor.
+</p>
+
+
+{% if articulos %}
+
+<div class="cards-grid">
+
+    {% for articulo in articulos %}
+
+    <div class="content-card">
+
+        <span class="section-label">
+
+            {{ articulo.categoria or 'General' }}
+
+        </span>
+
+
+        <h3>
+            {{ articulo.titulo }}
+        </h3>
+
+
+        <p>
+
+            {{ articulo.contenido[:160] }}
+
+            {% if articulo.contenido|length > 160 %}
+            ...
+            {% endif %}
+
+        </p>
+
+
+        <small>
+
+            Por
+            {{ articulo.nombre_tutor }}
+            {{ articulo.apellido_tutor }}
+
+        </small>
+
+
+        <div class="mt-3">
+
+            <a href="/aprendiz/articulos/{{ articulo.id_articulo }}" class="primary-btn">
+
+                Leer artículo
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+{% else %}
+
+<div class="empty-state">
+
+    <div class="empty-icon">
+
+        <i class="fas fa-book-open"></i>
+
+    </div>
+
+    <h3>No hay artículos disponibles</h3>
+
+    <p>
+        Los artículos aparecerán aquí cuando tu tutor
+        publique contenido.
+    </p>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

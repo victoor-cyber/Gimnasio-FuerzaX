@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Agregar Comida | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">NUTRICIÓN</span>
+
+    <h1>Agregar Comida</h1>
+
+    <p>
+        Agrega una comida al plan {{ plan.nombre }}.
+    </p>
+
+</div>
+
+<div class="dashboard-panel form-panel">
+
+    <form
+        method="POST"
+        class="nutrition-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="momento">Momento del día</label>
+
+                <select
+                    id="momento"
+                    name="momento"
+                    required>
+
+                    <option value="">Selecciona una opción</option>
+                    <option value="Desayuno">Desayuno</option>
+                    <option value="Media Mañana">Media mañana</option>
+                    <option value="Almuerzo">Almuerzo</option>
+                    <option value="Merienda">Merienda</option>
+                    <option value="Cena">Cena</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="alimento">Alimento o preparación</label>
+
+                <input
+                    type="text"
+                    id="alimento"
+                    name="alimento"
+                    placeholder="Ejemplo: Arroz, pollo y ensalada"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="cantidad">Cantidad</label>
+
+                <input
+                    type="text"
+                    id="cantidad"
+                    name="cantidad"
+                    placeholder="Ejemplo: 200 gramos">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="calorias">Calorías</label>
+
+                <input
+                    type="number"
+                    id="calorias"
+                    name="calorias"
+                    min="0"
+                    placeholder="Cantidad aproximada">
+
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a
+                href="/tutor/alimentacion/{{ plan.id_plan }}"
+                class="secondary-btn">
+
+                Cancelar
+
+            </a>
+
+            <button
+                type="submit"
+                class="primary-btn">
+
+                <i class="fas fa-save"></i>
+                Agregar comida
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

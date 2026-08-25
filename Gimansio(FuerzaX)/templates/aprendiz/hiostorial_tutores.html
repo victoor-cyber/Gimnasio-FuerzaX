@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Historial de Tutores | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        HISTORIAL
+    </span>
+
+    <h1>Mis tutores anteriores</h1>
+
+    <p>
+        Consulta tus vinculaciones anteriores.
+    </p>
+
+</div>
+
+
+<div class="dashboard-panel">
+
+    {% if historial %}
+
+    <div class="history-list">
+
+        {% for registro in historial %}
+
+        <div class="history-card">
+
+            <div class="history-user">
+
+                <div class="user-avatar">
+                    {{ registro.nombres[0] | upper }}
+                </div>
+
+                <div>
+
+                    <strong>
+                        {{ registro.nombres }}
+                        {{ registro.apellidos }}
+                    </strong>
+
+                    <span>
+                        {{ registro.correo }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="history-dates">
+
+                <div>
+                    <span>Inicio</span>
+
+                    <strong>
+                        {{ registro.fecha_asignacion }}
+                    </strong>
+                </div>
+
+
+                <div>
+                    <span>Finalización</span>
+
+                    <strong>
+                        {{ registro.fecha_finalizacion }}
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            <i class="fas fa-clock-rotate-left"></i>
+        </div>
+
+        <h3>No tienes tutores anteriores</h3>
+
+        <p>
+            Las vinculaciones finalizadas aparecerán aquí.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

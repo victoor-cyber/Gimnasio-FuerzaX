@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Mensajes | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        COMUNICACIÓN
+    </span>
+
+    <h1>
+        Mensajes
+    </h1>
+
+    <p>
+        Comunícate con tus aprendices desde FuerzaX.
+    </p>
+
+</div>
+
+<div class="messages-layout">
+
+    <div class="dashboard-panel conversations-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    Conversaciones
+                </h2>
+
+                <p>
+                    Aprendices actualmente vinculados contigo.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% if conversaciones %}
+
+        <div class="conversation-list">
+
+            {% for conversacion in conversaciones %}
+
+            <a href="/mensajes/{{ conversacion.id_usuario }}" class="conversation-item">
+
+                <div class="learner-avatar">
+
+                    {% if conversacion.nombres %}
+                    {{ conversacion.nombres[0] | upper }}
+                    {% else %}
+                    A
+                    {% endif %}
+
+                </div>
+
+                <div class="conversation-info">
+
+                    <strong>
+                        {{ conversacion.nombres }}
+                        {{ conversacion.apellidos }}
+                    </strong>
+
+                    <span>
+                        {{ conversacion.correo }}
+                    </span>
+
+                </div>
+
+                <i class="fas fa-chevron-right"></i>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="fas fa-comments"></i>
+            </div>
+
+            <h3>
+                No tienes conversaciones
+            </h3>
+
+            <p>
+                Las conversaciones aparecerán cuando tengas aprendices vinculados.
+            </p>
+
+            <a href="/tutor/aprendices" class="secondary-btn">
+
+                <i class="fas fa-users"></i>
+
+                Ver aprendices
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="dashboard-panel chat-panel">
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="fas fa-message"></i>
+            </div>
+
+            <h3>
+                Selecciona una conversación
+            </h3>
+
+            <p>
+                Elige un aprendiz para abrir el chat.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

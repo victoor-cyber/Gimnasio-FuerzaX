@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Agregar Ejercicio | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">ENTRENAMIENTO</span>
+
+    <h1>Agregar ejercicio</h1>
+
+    <p>Agrega un ejercicio a la rutina seleccionada.</p>
+
+</div>
+
+<div class="dashboard-panel form-panel">
+
+    {% if ejercicios %}
+
+    <form method="POST" class="routine-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Ejercicio</label>
+
+                <select name="id_ejercicio" required>
+
+                    <option value="">Seleccionar ejercicio</option>
+
+                    {% for ejercicio in ejercicios %}
+
+                    <option value="{{ ejercicio.id_ejercicio }}">
+                        {{ ejercicio.nombre }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Día</label>
+
+                <select name="dia" required>
+
+                    <option value="">Seleccionar día</option>
+                    <option value="Lunes">Lunes</option>
+                    <option value="Martes">Martes</option>
+                    <option value="Miércoles">Miércoles</option>
+                    <option value="Jueves">Jueves</option>
+                    <option value="Viernes">Viernes</option>
+                    <option value="Sábado">Sábado</option>
+                    <option value="Domingo">Domingo</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Series</label>
+
+                <input
+                    type="number"
+                    name="series"
+                    min="1"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Repeticiones</label>
+
+                <input
+                    type="text"
+                    name="repeticiones"
+                    placeholder="Ejemplo: 10-12"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Descanso</label>
+
+                <input
+                    type="text"
+                    name="descanso"
+                    placeholder="Ejemplo: 60 segundos">
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Observaciones</label>
+
+            <textarea
+                name="observaciones"
+                rows="4"
+                placeholder="Indicaciones adicionales"></textarea>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a
+                href="/tutor/rutinas/{{ id_rutina }}"
+                class="secondary-btn">
+
+                Cancelar
+
+            </a>
+
+            <button type="submit" class="primary-btn">
+
+                <i class="fas fa-save"></i>
+                Agregar ejercicio
+
+            </button>
+
+        </div>
+
+    </form>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            <i class="fas fa-dumbbell"></i>
+        </div>
+
+        <h3>No hay ejercicios registrados</h3>
+
+        <p>
+            Primero debes crear un ejercicio.
+        </p>
+
+        <a href="/tutor/ejercicios/nuevo" class="primary-btn">
+            Crear ejercicio
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Mi Progreso | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        SEGUIMIENTO
+    </span>
+
+    <h1>Mi Progreso</h1>
+
+    <p>
+        Consulta tus registros y evolución personal.
+    </p>
+
+</div>
+
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-chart-line"></i>
+        </div>
+
+        <div>
+            <span>Registros realizados</span>
+            <strong>{{ total_registros }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-dumbbell"></i>
+        </div>
+
+        <div>
+            <span>Rutinas activas</span>
+            <strong>{{ total_rutinas }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-weight-scale"></i>
+        </div>
+
+        <div>
+
+            <span>Último peso</span>
+
+            {% if ultimo_progreso and ultimo_progreso.peso %}
+
+            <strong>
+                {{ ultimo_progreso.peso }} kg
+            </strong>
+
+            {% else %}
+
+            <strong>--</strong>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-arrow-trend-up"></i>
+        </div>
+
+        <div>
+
+            <span>Cambio de peso</span>
+
+            {% if cambio_peso is not none %}
+
+            <strong>
+
+                {% if cambio_peso > 0 %}
+                +{{ cambio_peso }}
+                {% else %}
+                {{ cambio_peso }}
+                {% endif %}
+
+                kg
+
+            </strong>
+
+            {% else %}
+
+            <strong>--</strong>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Registros de progreso
+            </h2>
+
+            <p>
+                Historial de peso y medidas corporales registradas.
+            </p>
+
+        </div>
+
+
+        <a href="/aprendiz/progreso/nuevo" class="primary-btn">
+
+            <i class="fas fa-plus"></i>
+
+            Nuevo registro
+
+        </a>
+
+    </div>
+
+
+    {% if progresos %}
+
+    <div class="progress-list">
+
+        {% for progreso in progresos %}
+
+        <div class="progress-row">
+
+            <div class="activity-icon">
+
+                <i class="fas fa-chart-line"></i>
+
+            </div>
+
+
+            <div class="progress-user">
+
+                <strong>
+                    {{ progreso.fecha }}
+                </strong>
+
+
+                <span>
+
+                    {% if progreso.peso %}
+                    Peso: {{ progreso.peso }} kg
+                    {% endif %}
+
+                    {% if progreso.cintura %}
+                    · Cintura: {{ progreso.cintura }} cm
+                    {% endif %}
+
+                    {% if progreso.pecho %}
+                    · Pecho: {{ progreso.pecho }} cm
+                    {% endif %}
+
+                    {% if progreso.brazo %}
+                    · Brazo: {{ progreso.brazo }} cm
+                    {% endif %}
+
+                    {% if progreso.pierna %}
+                    · Pierna: {{ progreso.pierna }} cm
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+
+            <div class="progress-actions">
+
+                <a href="/aprendiz/progreso/{{ progreso.id_progreso }}/editar" class="secondary-btn">
+
+                    <i class="fas fa-pen"></i>
+
+                    Editar
+
+                </a>
+
+
+                <form method="POST" action="/aprendiz/progreso/{{ progreso.id_progreso }}/eliminar"
+                    onsubmit="return confirm('¿Seguro que deseas eliminar este registro de progreso?');">
+
+                    <button type="submit" class="danger-btn">
+
+                        <i class="fas fa-trash"></i>
+
+                        Eliminar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+
+            <i class="fas fa-chart-line"></i>
+
+        </div>
+
+        <h3>
+            Aún no tienes registros de progreso
+        </h3>
+
+        <p>
+            Agrega tu primer registro para comenzar
+            a llevar seguimiento de tu evolución.
+        </p>
+
+        <a href="/aprendiz/progreso/nuevo" class="primary-btn">
+
+            <i class="fas fa-plus"></i>
+
+            Registrar progreso
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

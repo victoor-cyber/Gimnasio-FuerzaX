@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Mi Tutor | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        MI TUTOR
+    </span>
+
+    <h1>
+        Acompañamiento
+    </h1>
+
+    <p>
+        Consulta tu tutor actual y administra tus invitaciones.
+    </p>
+
+    <div class="card-actions">
+
+        <a href="/aprendiz/historial-tutores" class="secondary-btn">
+            <i class="fas fa-clock-rotate-left"></i>
+            Historial
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- TUTOR ACTUAL -->
+<!-- ========================= -->
+
+{% if tutor %}
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Tu tutor actual</h2>
+
+            <p>
+                Actualmente estás vinculado con este tutor.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="tutor-current-card">
+
+        <div class="tutor-current-info">
+
+            <div class="user-avatar tutor-avatar">
+
+                {% if tutor.nombres %}
+                {{ tutor.nombres[0] | upper }}
+                {% else %}
+                T
+                {% endif %}
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    {{ tutor.nombres }}
+                    {{ tutor.apellidos }}
+                </h3>
+
+                <span>
+                    {{ tutor.correo }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="card-actions">
+
+            <a href="/mensajes/{{ tutor.id_usuario }}" class="primary-btn">
+
+                <i class="fas fa-comments"></i>
+
+                Enviar mensaje
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- FINALIZAR VÍNCULO -->
+<!-- ========================= -->
+
+<div class="dashboard-panel danger-zone">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Finalizar vinculación
+            </h2>
+
+            <p>
+                Puedes terminar la relación con tu tutor.
+                Tu historial de progreso no será eliminado.
+            </p>
+
+        </div>
+
+
+        <form method="POST" action="/aprendiz/tutor/finalizar-vinculo"
+            onsubmit="return confirm('¿Seguro que deseas finalizar la vinculación con tu tutor? Tus rutinas y planes activos también serán finalizados.');">
+
+            <button type="submit" class="danger-btn">
+
+                <i class="fas fa-user-xmark"></i>
+
+                Finalizar vinculación
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+{% else %}
+
+
+<div class="dashboard-panel">
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+
+            <i class="fas fa-user-tie"></i>
+
+        </div>
+
+        <h3>
+            No tienes un tutor vinculado
+        </h3>
+
+        <p>
+            Cuando aceptes una invitación,
+            tu tutor aparecerá aquí.
+        </p>
+
+    </div>
+
+</div>
+
+
+{% endif %}
+
+
+
+<!-- ========================= -->
+<!-- INVITACIONES -->
+<!-- ========================= -->
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Invitaciones
+            </h2>
+
+            <p>
+                Solicitudes pendientes enviadas por tutores.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    {% if invitaciones %}
+
+    <div class="invitation-list">
+
+        {% for invitacion in invitaciones %}
+
+        <div class="invitation-card">
+
+            <div class="invitation-user">
+
+                <div class="user-avatar tutor-avatar">
+
+                    {% if invitacion.nombres %}
+                    {{ invitacion.nombres[0] | upper }}
+                    {% else %}
+                    T
+                    {% endif %}
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        {{ invitacion.nombres }}
+                        {{ invitacion.apellidos }}
+                    </strong>
+
+                    <span>
+                        {{ invitacion.correo }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-actions">
+
+
+                {% if not tutor %}
+
+                <form method="POST" action="/aprendiz/invitacion/{{ invitacion.id_asignacion }}/aceptar">
+
+                    <button type="submit" class="primary-btn">
+
+                        <i class="fas fa-check"></i>
+
+                        Aceptar
+
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+
+                <form method="POST" action="/aprendiz/invitacion/{{ invitacion.id_asignacion }}/rechazar">
+
+                    <button type="submit" class="secondary-btn">
+
+                        <i class="fas fa-xmark"></i>
+
+                        Rechazar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+
+            <i class="fas fa-envelope-open"></i>
+
+        </div>
+
+        <h3>
+            No tienes invitaciones pendientes
+        </h3>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

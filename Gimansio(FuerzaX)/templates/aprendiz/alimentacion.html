@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Mi Alimentación | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">NUTRICIÓN</span>
+
+    <h1>Mi Alimentación</h1>
+
+    <p>
+        Consulta el plan alimenticio asignado por tu tutor.
+    </p>
+
+</div>
+
+{% if plan %}
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>{{ plan.nombre }}</h2>
+
+            <p>
+                {{ plan.descripcion or "Sin descripción registrada." }}
+            </p>
+
+        </div>
+
+        <span class="routine-status">
+            {{ plan.estado }}
+        </span>
+
+    </div>
+
+    <div class="plan-details">
+
+        <div>
+
+            <span>Calorías diarias</span>
+
+            <strong>
+                {% if plan.calorias %}
+                    {{ plan.calorias }} kcal
+                {% else %}
+                    No registradas
+                {% endif %}
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>Fecha de inicio</span>
+
+            <strong>
+                {{ plan.fecha_inicio or "No registrada" }}
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>Comidas registradas</span>
+
+            <strong>
+                {{ comidas | length }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>Comidas del plan</h2>
+
+            <p>
+                Sigue las indicaciones registradas por tu tutor.
+            </p>
+
+        </div>
+
+    </div>
+
+    {% if comidas %}
+
+        <div class="meal-list">
+
+            {% for comida in comidas %}
+
+                <div class="meal-row">
+
+                    <div class="activity-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+
+                    <div class="meal-row-info">
+
+                        <strong>
+                            {{ comida.momento }}
+                        </strong>
+
+                        <span>
+                            {{ comida.alimento }}
+
+                            {% if comida.cantidad %}
+                                · {{ comida.cantidad }}
+                            {% endif %}
+                        </span>
+
+                        {% if comida.calorias %}
+
+                            <small>
+                                {{ comida.calorias }} kcal
+                            </small>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+
+            <h3>El plan todavía no tiene comidas</h3>
+
+            <p>
+                Tu tutor debe agregar las comidas correspondientes.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% else %}
+
+<div class="dashboard-panel">
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            <i class="fas fa-utensils"></i>
+        </div>
+
+        <h3>No tienes un plan alimenticio asignado</h3>
+
+        <p>
+            Cuando tu tutor te asigne uno, aparecerá aquí.
+        </p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

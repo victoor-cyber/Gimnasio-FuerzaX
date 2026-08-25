@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Mi Perfil | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        MI PERFIL
+    </span>
+
+    <h1>Perfil del Tutor</h1>
+
+    <p>
+        Consulta tu información y actividad dentro de FuerzaX.
+    </p>
+
+</div>
+
+
+<div class="dashboard-panel">
+
+    <div class="tutor-profile-header">
+
+        <div class="tutor-profile-avatar">
+
+            {% if tutor.foto_perfil %}
+
+            <img src="{{ url_for(
+                        'static',
+                        filename='img/perfiles/' ~ tutor.foto_perfil
+                    ) }}" alt="Foto de perfil">
+
+            {% else %}
+
+            <span>
+                {{ tutor.nombres[0] | upper }}
+            </span>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="tutor-profile-name">
+
+            <h2>
+                {{ tutor.nombres }}
+                {{ tutor.apellidos }}
+            </h2>
+
+            <span>
+                Tutor
+            </span>
+
+        </div>
+
+        <a href="/tutor/perfil/editar" class="secondary-btn">
+            <i class="fas fa-pen"></i>
+            Editar perfil
+        </a>
+
+    </div>
+
+
+    <div class="profile-data">
+
+        <div>
+
+            <span>
+                Correo
+            </span>
+
+            <strong>
+                {{ tutor.correo }}
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                Teléfono
+            </span>
+
+            <strong>
+
+                {% if tutor.telefono %}
+                {{ tutor.telefono }}
+                {% else %}
+                No registrado
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                Miembro desde
+            </span>
+
+            <strong>
+                {{ tutor.fecha_registro }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-users"></i>
+        </div>
+
+        <div>
+            <span>Aprendices</span>
+            <strong>{{ total_aprendices }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-dumbbell"></i>
+        </div>
+
+        <div>
+            <span>Rutinas creadas</span>
+            <strong>{{ total_rutinas }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-utensils"></i>
+        </div>
+
+        <div>
+            <span>Planes creados</span>
+            <strong>{{ total_planes }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-person-running"></i>
+        </div>
+
+        <div>
+            <span>Ejercicios</span>
+            <strong>{{ total_ejercicios }}</strong>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

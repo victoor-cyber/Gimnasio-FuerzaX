@@ -1,0 +1,389 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Seguimiento | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        SEGUIMIENTO
+    </span>
+
+    <h1>Progreso de mis aprendices</h1>
+
+    <p>
+        Consulta los registros de progreso de tus aprendices vinculados.
+    </p>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- ESTADÍSTICAS -->
+<!-- ========================= -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-users"></i>
+        </div>
+
+        <div>
+            <span>Aprendices vinculados</span>
+            <strong>{{ total_aprendices }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-chart-line"></i>
+        </div>
+
+        <div>
+            <span>Registros de progreso</span>
+            <strong>{{ total_registros }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-user-check"></i>
+        </div>
+
+        <div>
+            <span>Con seguimiento</span>
+            <strong>{{ aprendices_con_progreso }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-user-clock"></i>
+        </div>
+
+        <div>
+            <span>Sin registros</span>
+            <strong>{{ aprendices_sin_progreso }}</strong>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- ÚLTIMO REGISTRO -->
+<!-- ========================= -->
+
+{% if ultimo_progreso %}
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Último registro recibido
+            </h2>
+
+            <p>
+                Registro más reciente de tus aprendices.
+            </p>
+
+        </div>
+
+        <a href="/tutor/aprendices/{{ ultimo_progreso.id_usuario }}" class="secondary-btn">
+
+            <i class="fas fa-user"></i>
+
+            Ver aprendiz
+
+        </a>
+
+    </div>
+
+
+    <div class="latest-progress">
+
+        <div class="latest-progress-user">
+
+            <div class="user-avatar progress-avatar">
+
+                {% if ultimo_progreso.nombres %}
+                {{ ultimo_progreso.nombres[0] | upper }}
+                {% else %}
+                U
+                {% endif %}
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    {{ ultimo_progreso.nombres }}
+                    {{ ultimo_progreso.apellidos }}
+                </strong>
+
+                <span>
+                    {{ ultimo_progreso.fecha }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="progress-measures">
+
+            {% if ultimo_progreso.peso %}
+
+            <div>
+                <span>Peso</span>
+                <strong>
+                    {{ ultimo_progreso.peso }} kg
+                </strong>
+            </div>
+
+            {% endif %}
+
+
+            {% if ultimo_progreso.cintura %}
+
+            <div>
+                <span>Cintura</span>
+                <strong>
+                    {{ ultimo_progreso.cintura }} cm
+                </strong>
+            </div>
+
+            {% endif %}
+
+
+            {% if ultimo_progreso.pecho %}
+
+            <div>
+                <span>Pecho</span>
+                <strong>
+                    {{ ultimo_progreso.pecho }} cm
+                </strong>
+            </div>
+
+            {% endif %}
+
+
+            {% if ultimo_progreso.brazo %}
+
+            <div>
+                <span>Brazo</span>
+                <strong>
+                    {{ ultimo_progreso.brazo }} cm
+                </strong>
+            </div>
+
+            {% endif %}
+
+
+            {% if ultimo_progreso.pierna %}
+
+            <div>
+                <span>Pierna</span>
+                <strong>
+                    {{ ultimo_progreso.pierna }} cm
+                </strong>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- ========================= -->
+<!-- HISTORIAL -->
+<!-- ========================= -->
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Historial de progreso
+            </h2>
+
+            <p>
+                Registros realizados por tus aprendices.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    {% if progresos %}
+
+    <div class="tutor-progress-list">
+
+        {% for progreso in progresos %}
+
+        <div class="tutor-progress-card">
+
+
+            <div class="progress-card-header">
+
+                <div class="progress-person">
+
+                    <div class="user-avatar progress-avatar">
+
+                        {% if progreso.nombres %}
+                        {{ progreso.nombres[0] | upper }}
+                        {% else %}
+                        U
+                        {% endif %}
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            {{ progreso.nombres }}
+                            {{ progreso.apellidos }}
+                        </strong>
+
+                        <span>
+                            {{ progreso.fecha }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <a href="/tutor/aprendices/{{ progreso.id_usuario }}" class="secondary-btn">
+
+                    <i class="fas fa-eye"></i>
+
+                    Ver aprendiz
+
+                </a>
+
+            </div>
+
+
+            <div class="progress-measures">
+
+                {% if progreso.peso %}
+
+                <div>
+                    <span>Peso</span>
+                    <strong>
+                        {{ progreso.peso }} kg
+                    </strong>
+                </div>
+
+                {% endif %}
+
+
+                {% if progreso.cintura %}
+
+                <div>
+                    <span>Cintura</span>
+                    <strong>
+                        {{ progreso.cintura }} cm
+                    </strong>
+                </div>
+
+                {% endif %}
+
+
+                {% if progreso.pecho %}
+
+                <div>
+                    <span>Pecho</span>
+                    <strong>
+                        {{ progreso.pecho }} cm
+                    </strong>
+                </div>
+
+                {% endif %}
+
+
+                {% if progreso.brazo %}
+
+                <div>
+                    <span>Brazo</span>
+                    <strong>
+                        {{ progreso.brazo }} cm
+                    </strong>
+                </div>
+
+                {% endif %}
+
+
+                {% if progreso.pierna %}
+
+                <div>
+                    <span>Pierna</span>
+                    <strong>
+                        {{ progreso.pierna }} cm
+                    </strong>
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            <i class="fas fa-chart-line"></i>
+        </div>
+
+        <h3>
+            Todavía no hay registros
+        </h3>
+
+        <p>
+            Los registros aparecerán cuando tus aprendices
+            comiencen a registrar su progreso.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

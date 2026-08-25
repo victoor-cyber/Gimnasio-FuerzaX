@@ -1,0 +1,382 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Dashboard Aprendiz | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        PANEL DEL APRENDIZ
+    </span>
+
+    <h1>
+        Bienvenido, {{ nombre }}
+    </h1>
+
+    <p>
+        Aquí podrás consultar tu entrenamiento, alimentación y progreso.
+    </p>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- ESTADÍSTICAS -->
+<!-- ========================= -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-dumbbell"></i>
+        </div>
+
+        <div>
+            <span>Rutinas asignadas</span>
+            <strong>{{ total_rutinas }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-utensils"></i>
+        </div>
+
+        <div>
+            <span>Planes alimenticios</span>
+            <strong>{{ total_planes }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-chart-line"></i>
+        </div>
+
+        <div>
+            <span>Registros de progreso</span>
+            <strong>{{ total_progresos }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-comments"></i>
+        </div>
+
+        <div>
+            <span>Mensajes</span>
+            <strong>{{ total_mensajes }}</strong>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- RUTINA ACTUAL -->
+<!-- ========================= -->
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Rutina actual
+            </h2>
+
+            <p>
+                Aquí aparecerá la rutina asignada por tu tutor.
+            </p>
+
+        </div>
+
+        <a href="/aprendiz/rutinas" class="secondary-btn">
+
+            <i class="fas fa-dumbbell"></i>
+
+            Ver todas
+
+        </a>
+
+    </div>
+
+
+    {% if rutina %}
+
+    <div class="routine-card">
+
+        <div class="routine-icon">
+
+            <i class="fas fa-dumbbell"></i>
+
+        </div>
+
+
+        <h3>
+            {{ rutina.nombre }}
+        </h3>
+
+
+        {% if rutina.descripcion %}
+
+        <p>
+            {{ rutina.descripcion }}
+        </p>
+
+        {% else %}
+
+        <p>
+            Rutina asignada por tu tutor.
+        </p>
+
+        {% endif %}
+
+
+        <a href="/aprendiz/rutinas/{{ rutina.id_rutina }}" class="primary-btn">
+
+            <i class="fas fa-eye"></i>
+
+            Ver rutina
+
+        </a>
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+
+            <i class="fas fa-dumbbell"></i>
+
+        </div>
+
+
+        <h3>
+            No tienes una rutina asignada
+        </h3>
+
+
+        <p>
+            Cuando tu tutor te asigne una rutina,
+            aparecerá aquí.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- ========================= -->
+<!-- ACCESOS RÁPIDOS -->
+<!-- ========================= -->
+
+<div class="quick-actions">
+
+
+    <!-- ALIMENTACIÓN -->
+
+    <div class="dashboard-panel">
+
+        <div class="quick-icon">
+
+            <i class="fas fa-utensils"></i>
+
+        </div>
+
+
+        <h3>
+            Alimentación
+        </h3>
+
+
+        <p>
+            Consulta el plan alimenticio asignado.
+        </p>
+
+
+        <a href="/aprendiz/alimentacion" class="primary-btn">
+
+            Ver alimentación
+
+        </a>
+
+    </div>
+
+
+    <!-- PROGRESO -->
+
+    <div class="dashboard-panel">
+
+        <div class="quick-icon">
+
+            <i class="fas fa-chart-line"></i>
+
+        </div>
+
+
+        <h3>
+            Mi progreso
+        </h3>
+
+
+        <p>
+            Registra y consulta tu evolución.
+        </p>
+
+
+        <a href="/aprendiz/progreso" class="primary-btn">
+
+            Ver progreso
+
+        </a>
+
+    </div>
+
+
+    <!-- BIBLIOTECA -->
+
+    <div class="dashboard-panel">
+
+        <div class="quick-icon">
+
+            <i class="fas fa-book-open"></i>
+
+        </div>
+
+
+        <h3>
+            Biblioteca
+        </h3>
+
+
+        <p>
+            Consulta ejercicios y máquinas disponibles.
+        </p>
+
+
+        <a href="/aprendiz/biblioteca" class="primary-btn">
+
+            Explorar
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- TUTOR Y MENSAJES -->
+<!-- ========================= -->
+
+<div class="quick-actions">
+
+
+    <div class="dashboard-panel">
+
+        <div class="quick-icon">
+
+            <i class="fas fa-user-tie"></i>
+
+        </div>
+
+
+        <h3>
+            Mi Tutor
+        </h3>
+
+
+        <p>
+            Consulta tu tutor actual y tus invitaciones.
+        </p>
+
+
+        <a href="/aprendiz/tutor" class="secondary-btn">
+
+            Ver tutor
+
+        </a>
+
+    </div>
+
+
+    <div class="dashboard-panel">
+
+        <div class="quick-icon">
+
+            <i class="fas fa-comments"></i>
+
+        </div>
+
+
+        <h3>
+            Mensajes
+        </h3>
+
+
+        <p>
+            Comunícate con tu tutor desde la plataforma.
+        </p>
+
+
+        <a href="/aprendiz/mensajes" class="secondary-btn">
+
+            Ver mensajes
+
+        </a>
+
+    </div>
+
+
+    <div class="dashboard-panel">
+
+        <div class="quick-icon">
+
+            <i class="fas fa-newspaper"></i>
+
+        </div>
+
+
+        <h3>
+            Artículos
+        </h3>
+
+
+        <p>
+            Consulta el contenido publicado por tu tutor.
+        </p>
+
+
+        <a href="/aprendiz/articulos" class="secondary-btn">
+
+            Ver artículos
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Alimentación | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">NUTRICIÓN</span>
+
+    <h1>Alimentación</h1>
+
+    <p>
+        Crea y administra planes alimenticios.
+    </p>
+
+</div>
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Planes alimenticios</h2>
+            <p>Aquí aparecerán los planes que registres.</p>
+        </div>
+
+        <a
+            href="/tutor/alimentacion/nuevo"
+            class="primary-btn">
+
+            <i class="fas fa-plus"></i>
+            Nuevo plan
+
+        </a>
+
+    </div>
+
+    {% if planes %}
+
+        <div class="nutrition-grid">
+
+            {% for plan in planes %}
+
+                <div class="nutrition-card">
+
+                    <div class="nutrition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+
+                    <h3>{{ plan.nombre }}</h3>
+
+                    <p>
+                        {{ plan.descripcion or "Sin descripción registrada." }}
+                    </p>
+
+                    <div class="nutrition-info">
+
+                        <span>
+                            <i class="fas fa-fire"></i>
+
+                            {% if plan.calorias %}
+                                {{ plan.calorias }} kcal
+                            {% else %}
+                                Calorías no registradas
+                            {% endif %}
+                        </span>
+
+                    </div>
+
+                    <a
+                        href="/tutor/alimentacion/{{ plan.id_plan }}"
+                        class="secondary-btn">
+
+                        <i class="fas fa-eye"></i>
+                        Ver plan
+
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+
+            <h3>Aún no tienes planes alimenticios</h3>
+
+            <p>
+                Cuando crees un plan, aparecerá en esta sección.
+            </p>
+
+            <a
+                href="/tutor/alimentacion/nuevo"
+                class="primary-btn">
+
+                <i class="fas fa-plus"></i>
+                Crear primer plan
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

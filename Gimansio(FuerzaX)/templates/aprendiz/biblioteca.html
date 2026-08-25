@@ -1,0 +1,384 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Biblioteca | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">BIBLIOTECA FITNESS</span>
+
+    <h1>Biblioteca de ejercicios</h1>
+
+    <p>
+        Consulta ejercicios por grupo muscular, técnica y nivel de dificultad.
+    </p>
+
+</div>
+
+
+<div class="library-grid">
+
+    <div class="exercise-library-card">
+
+        <div class="exercise-library-image">
+            <img src="{{ url_for('static', filename='img/biblioteca/triceps.jpg') }}" alt="Extensión de tríceps">
+        </div>
+
+        <div class="exercise-library-content">
+
+            <span class="exercise-group">TRÍCEPS</span>
+
+            <h3 class="exercise-title">
+                Extensión de tríceps
+            </h3>
+
+            <p class="exercise-description">
+                Ejercicio enfocado en fortalecer y desarrollar la parte posterior del brazo.
+            </p>
+
+            <div class="exercise-library-info">
+
+                <span>
+                    <i class="fas fa-signal"></i>
+                    Principiante
+                </span>
+
+                <span>
+                    <i class="fas fa-dumbbell"></i>
+                    Polea
+                </span>
+
+            </div>
+
+            <a href="https://www.youtube.com/results?search_query=extension+de+triceps+polea" target="_blank"
+                rel="noopener noreferrer" class="exercise-video-btn">
+
+                <i class="fas fa-play"></i>
+                Ver video
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="exercise-library-card">
+
+        <div class="exercise-library-image">
+            <img src="{{ url_for('static', filename='img/biblioteca/cuadriceps.jpg') }}" alt="Sentadilla">
+        </div>
+
+        <div class="exercise-library-content">
+
+            <span class="exercise-group">CUÁDRICEPS</span>
+
+            <h3 class="exercise-title">
+                Sentadilla
+            </h3>
+
+            <p class="exercise-description">
+                Ejercicio fundamental para trabajar piernas, glúteos y estabilidad corporal.
+            </p>
+
+            <div class="exercise-library-info">
+
+                <span>
+                    <i class="fas fa-signal"></i>
+                    Intermedio
+                </span>
+
+                <span>
+                    <i class="fas fa-dumbbell"></i>
+                    Peso corporal o barra
+                </span>
+
+            </div>
+
+            <a href="https://www.youtube.com/results?search_query=como+hacer+sentadilla+correctamente" target="_blank"
+                rel="noopener noreferrer" class="exercise-video-btn">
+
+                <i class="fas fa-play"></i>
+                Ver video
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="exercise-library-card">
+
+        <div class="exercise-library-image">
+            <img src="{{ url_for('static', filename='img/biblioteca/pecho.jpg') }}" alt="Press de banca">
+        </div>
+
+        <div class="exercise-library-content">
+
+            <span class="exercise-group">PECHO</span>
+
+            <h3 class="exercise-title">
+                Press de banca
+            </h3>
+
+            <p class="exercise-description">
+                Ejercicio utilizado para desarrollar el pecho, tríceps y hombros.
+            </p>
+
+            <div class="exercise-library-info">
+
+                <span>
+                    <i class="fas fa-signal"></i>
+                    Intermedio
+                </span>
+
+                <span>
+                    <i class="fas fa-dumbbell"></i>
+                    Barra y banco
+                </span>
+
+            </div>
+
+            <a href="https://www.youtube.com/results?search_query=press+de+banca+tecnica" target="_blank"
+                rel="noopener noreferrer" class="exercise-video-btn">
+
+                <i class="fas fa-play"></i>
+                Ver video
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="exercise-library-card">
+
+        <div class="exercise-library-image">
+            <img src="{{ url_for('static', filename='img/biblioteca/biceps.jpg') }}" alt="Curl de bíceps">
+        </div>
+
+        <div class="exercise-library-content">
+
+            <span class="exercise-group">BÍCEPS</span>
+
+            <h3 class="exercise-title">
+                Curl de bíceps
+            </h3>
+
+            <p class="exercise-description">
+                Movimiento básico para fortalecer y desarrollar los bíceps.
+            </p>
+
+            <div class="exercise-library-info">
+
+                <span>
+                    <i class="fas fa-signal"></i>
+                    Principiante
+                </span>
+
+                <span>
+                    <i class="fas fa-dumbbell"></i>
+                    Mancuernas
+                </span>
+
+            </div>
+
+            <a href="https://www.youtube.com/results?search_query=curl+de+biceps+mancuernas" target="_blank"
+                rel="noopener noreferrer" class="exercise-video-btn">
+
+                <i class="fas fa-play"></i>
+                Ver video
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="exercise-library-card">
+
+        <div class="exercise-library-image">
+            <img src="{{ url_for('static', filename='img/biblioteca/espalda.jpg') }}" alt="Jalón al pecho">
+        </div>
+
+        <div class="exercise-library-content">
+
+            <span class="exercise-group">ESPALDA</span>
+
+            <h3 class="exercise-title">
+                Jalón al pecho
+            </h3>
+
+            <p class="exercise-description">
+                Ejercicio enfocado en trabajar principalmente los músculos dorsales de la espalda.
+            </p>
+
+            <div class="exercise-library-info">
+
+                <span>
+                    <i class="fas fa-signal"></i>
+                    Principiante
+                </span>
+
+                <span>
+                    <i class="fas fa-dumbbell"></i>
+                    Polea
+                </span>
+
+            </div>
+
+            <a href="https://www.youtube.com/results?search_query=jalon+al+pecho+tecnica" target="_blank"
+                rel="noopener noreferrer" class="exercise-video-btn">
+
+                <i class="fas fa-play"></i>
+                Ver video
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="exercise-library-card">
+
+        <div class="exercise-library-image">
+            <img src="{{ url_for('static', filename='img/biblioteca/hombros.jpg') }}" alt="Press militar">
+        </div>
+
+        <div class="exercise-library-content">
+
+            <span class="exercise-group">HOMBROS</span>
+
+            <h3 class="exercise-title">
+                Press militar
+            </h3>
+
+            <p class="exercise-description">
+                Ejercicio destinado al fortalecimiento de hombros y parte superior del cuerpo.
+            </p>
+
+            <div class="exercise-library-info">
+
+                <span>
+                    <i class="fas fa-signal"></i>
+                    Intermedio
+                </span>
+
+                <span>
+                    <i class="fas fa-dumbbell"></i>
+                    Mancuernas
+                </span>
+
+            </div>
+
+            <a href="https://www.youtube.com/results?search_query=press+militar+mancuernas" target="_blank"
+                rel="noopener noreferrer" class="exercise-video-btn">
+
+                <i class="fas fa-play"></i>
+                Ver video
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="exercise-library-card">
+
+        <div class="exercise-library-image">
+            <img src="{{ url_for('static', filename='img/biblioteca/gluteos.jpg') }}" alt="Hip Thrust">
+        </div>
+
+        <div class="exercise-library-content">
+
+            <span class="exercise-group">GLÚTEOS</span>
+
+            <h3 class="exercise-title">
+                Hip Thrust
+            </h3>
+
+            <p class="exercise-description">
+                Ejercicio enfocado principalmente en fortalecer y desarrollar los glúteos.
+            </p>
+
+            <div class="exercise-library-info">
+
+                <span>
+                    <i class="fas fa-signal"></i>
+                    Intermedio
+                </span>
+
+                <span>
+                    <i class="fas fa-dumbbell"></i>
+                    Barra y banco
+                </span>
+
+            </div>
+
+            <a href="https://www.youtube.com/results?search_query=hip+thrust+tecnica" target="_blank"
+                rel="noopener noreferrer" class="exercise-video-btn">
+
+                <i class="fas fa-play"></i>
+                Ver video
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="exercise-library-card">
+
+        <div class="exercise-library-image">
+            <img src="{{ url_for('static', filename='img/biblioteca/abdomen.jpg') }}" alt="Plancha abdominal">
+        </div>
+
+        <div class="exercise-library-content">
+
+            <span class="exercise-group">ABDOMEN</span>
+
+            <h3 class="exercise-title">
+                Plancha abdominal
+            </h3>
+
+            <p class="exercise-description">
+                Ejercicio isométrico utilizado para fortalecer el abdomen y la zona media.
+            </p>
+
+            <div class="exercise-library-info">
+
+                <span>
+                    <i class="fas fa-signal"></i>
+                    Principiante
+                </span>
+
+                <span>
+                    <i class="fas fa-person"></i>
+                    Peso corporal
+                </span>
+
+            </div>
+
+            <a href="https://youtu.be/wvPU36_rWiY" target="_blank" rel="noopener noreferrer" class="exercise-video-btn">
+
+                <i class="fas fa-play"></i>
+                Ver video
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

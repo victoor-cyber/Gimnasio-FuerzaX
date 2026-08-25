@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Editar ejercicio de rutina | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        RUTINAS
+    </span>
+
+    <h1>
+        Editar ejercicio
+    </h1>
+
+    <p>
+        Modifica la configuración del ejercicio dentro de esta rutina.
+    </p>
+
+</div>
+
+
+<div class="dashboard-panel form-panel">
+
+    <form method="POST" class="settings-form">
+
+
+        <div class="form-group">
+
+            <label>
+                Ejercicio
+            </label>
+
+            <input type="text" value="{{ detalle.nombre_ejercicio }}" disabled>
+
+        </div>
+
+
+        <div class="form-grid">
+
+
+            <div class="form-group">
+
+                <label>
+                    Día
+                </label>
+
+                <select name="dia" required>
+
+                    {% set dias = [
+                    "Lunes",
+                    "Martes",
+                    "Miércoles",
+                    "Jueves",
+                    "Viernes",
+                    "Sábado",
+                    "Domingo"
+                    ] %}
+
+                    {% for dia in dias %}
+
+                    <option value="{{ dia }}" {% if detalle.dia==dia %}selected{% endif %}>
+                        {{ dia }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Series
+                </label>
+
+                <input type="number" name="series" min="1" value="{{ detalle.series }}" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Repeticiones
+                </label>
+
+                <input type="text" name="repeticiones" value="{{ detalle.repeticiones }}"
+                    placeholder="Ej: 10, 12 o 8-12" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Descanso
+                </label>
+
+                <input type="text" name="descanso" value="{{ detalle.descanso or '' }}" placeholder="Ej: 60 segundos">
+
+            </div>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Observaciones
+            </label>
+
+            <textarea name="observaciones" rows="5"
+                placeholder="Indicaciones adicionales...">{{ detalle.observaciones or '' }}</textarea>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <a href="/tutor/rutinas/{{ id_rutina }}" class="secondary-btn">
+                Cancelar
+            </a>
+
+
+            <button type="submit" class="primary-btn">
+
+                <i class="fas fa-save"></i>
+
+                Guardar cambios
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

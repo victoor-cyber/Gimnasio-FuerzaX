@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Mi Perfil | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        MI CUENTA
+    </span>
+
+    <h1>Mi Perfil</h1>
+
+    <p>
+        Consulta y administra tu información personal.
+    </p>
+
+</div>
+
+
+<div class="profile-header">
+
+
+    {% if perfil.foto_perfil %}
+
+{% if perfil.foto_perfil %}
+
+    <img src="{{ url_for('static', filename='img/perfiles/' ~ perfil.foto_perfil) }}" alt="Foto de perfil"
+        class="profile-photo">
+
+    {% else %}
+
+    <div class="profile-avatar">
+        {{ perfil.nombres[0] | upper }}
+    </div>
+
+    {% endif %}
+
+    {% endif %}
+
+
+    <div class="profile-title">
+
+        <h2>
+            {{ perfil.nombres }}
+            {{ perfil.apellidos }}
+        </h2>
+
+        <p>
+            Aprendiz FuerzaX
+        </p>
+
+    </div>
+
+
+    <a href="/aprendiz/perfil/editar" class="primary-btn">
+
+        <i class="fas fa-pen"></i>
+
+        Editar perfil
+
+    </a>
+
+</div>
+
+
+
+<div class="profile-grid">
+
+
+    <div class="profile-card">
+
+        <div class="profile-card-title">
+
+            <i class="fas fa-user"></i>
+
+            <h3>
+                Información personal
+            </h3>
+
+        </div>
+
+
+        <div class="profile-data">
+
+            <div>
+
+                <span>Nombres</span>
+
+                <strong>
+                    {{ perfil.nombres }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Apellidos</span>
+
+                <strong>
+                    {{ perfil.apellidos }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Correo</span>
+
+                <strong>
+                    {{ perfil.correo }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Teléfono</span>
+
+                <strong>
+                    {{ perfil.telefono or 'No registrado' }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="profile-card">
+
+        <div class="profile-card-title">
+
+            <i class="fas fa-bullseye"></i>
+
+            <h3>
+                Información física
+            </h3>
+
+        </div>
+
+
+        {% if perfil_fisico %}
+
+        <div class="profile-data">
+
+
+            <div>
+
+                <span>Edad</span>
+
+                <strong>
+
+                    {% if perfil_fisico.edad %}
+
+                    {{ perfil_fisico.edad }} años
+
+                    {% else %}
+
+                    No registrado
+
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Sexo</span>
+
+                <strong>
+                    {{ perfil_fisico.sexo or 'No registrado' }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Estatura</span>
+
+                <strong>
+
+                    {% if perfil_fisico.estatura %}
+
+                    {{ perfil_fisico.estatura }} m
+
+                    {% else %}
+
+                    No registrada
+
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Peso actual</span>
+
+                <strong>
+
+                    {% if perfil_fisico.peso_actual %}
+
+                    {{ perfil_fisico.peso_actual }} kg
+
+                    {% else %}
+
+                    No registrado
+
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Peso objetivo</span>
+
+                <strong>
+
+                    {% if perfil_fisico.peso_objetivo %}
+
+                    {{ perfil_fisico.peso_objetivo }} kg
+
+                    {% else %}
+
+                    No registrado
+
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Nivel</span>
+
+                <strong>
+                    {{ perfil_fisico.nivel or 'No registrado' }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Objetivo</span>
+
+                <strong>
+                    {{ perfil_fisico.objetivo or 'No registrado' }}
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+
+                <i class="fas fa-weight-scale"></i>
+
+            </div>
+
+            <h3>
+                No has completado tu perfil físico
+            </h3>
+
+            <p>
+                Completa tus datos para llevar
+                un mejor seguimiento.
+            </p>
+
+        </div>
+
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

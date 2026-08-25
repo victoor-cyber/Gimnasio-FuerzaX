@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Configuración | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        CONFIGURACIÓN
+    </span>
+
+    <h1>
+        Configuración de la cuenta
+    </h1>
+
+    <p>
+        Actualiza tus datos personales y la seguridad de tu cuenta.
+    </p>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- INFORMACIÓN PERSONAL -->
+<!-- ========================= -->
+
+<div class="dashboard-panel form-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Información personal
+            </h2>
+
+            <p>
+                Actualiza los datos principales de tu cuenta.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <form method="POST" action="/configuracion" class="settings-form">
+
+        <div class="form-grid">
+
+
+            <div class="form-group">
+
+                <label for="nombres">
+                    Nombres
+                </label>
+
+                <input type="text" id="nombres" name="nombres" value="{{ usuario.nombres }}" autocomplete="given-name"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="apellidos">
+                    Apellidos
+                </label>
+
+                <input type="text" id="apellidos" name="apellidos" value="{{ usuario.apellidos }}"
+                    autocomplete="family-name" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="correo">
+                    Correo
+                </label>
+
+                <input type="email" id="correo" value="{{ usuario.correo }}" disabled>
+
+                <small class="form-help">
+                    El correo de acceso no puede modificarse desde aquí.
+                </small>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="telefono">
+                    Teléfono
+                </label>
+
+                <input type="tel" id="telefono" name="telefono" value="{{ usuario.telefono or '' }}" autocomplete="tel">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="rol">
+                    Rol
+                </label>
+
+                <input type="text" id="rol" value="{{ usuario.rol }}" disabled>
+
+                <small class="form-help">
+                    El rol de la cuenta no puede modificarse.
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <button type="submit" class="primary-btn">
+
+                <i class="fas fa-floppy-disk"></i>
+
+                Guardar cambios
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- SEGURIDAD -->
+<!-- ========================= -->
+
+<div class="dashboard-panel form-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Cambiar contraseña
+            </h2>
+
+            <p>
+                Utiliza tu contraseña actual para establecer una nueva.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <form method="POST" action="/cambiar-password" class="settings-form">
+
+        <div class="form-grid">
+
+
+            <div class="form-group">
+
+                <label for="password_actual">
+                    Contraseña actual
+                </label>
+
+                <input type="password" id="password_actual" name="password_actual" autocomplete="current-password"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="nueva_password">
+                    Nueva contraseña
+                </label>
+
+                <input type="password" id="nueva_password" name="nueva_password" minlength="6"
+                    autocomplete="new-password" required>
+
+                <small class="form-help">
+                    Debe contener mínimo 6 caracteres.
+                </small>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="confirmar_password">
+                    Confirmar nueva contraseña
+                </label>
+
+                <input type="password" id="confirmar_password" name="confirmar_password" minlength="6"
+                    autocomplete="new-password" required>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <button type="submit" class="primary-btn">
+
+                <i class="fas fa-key"></i>
+
+                Cambiar contraseña
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

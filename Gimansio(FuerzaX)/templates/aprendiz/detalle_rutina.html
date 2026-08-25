@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Mi Entrenamiento | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">MI ENTRENAMIENTO</span>
+
+    <h1>{{ rutina.nombre }}</h1>
+
+    <p>
+        {{ rutina.descripcion or "Rutina asignada por tu tutor." }}
+    </p>
+
+</div>
+
+<div class="dashboard-panel">
+
+    {% if ejercicios %}
+
+        <div class="routine-exercises-list">
+
+            {% for ejercicio in ejercicios %}
+
+                <div class="routine-exercise-row">
+
+                    <div class="activity-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+
+                    <div class="routine-exercise-info">
+
+                        <span class="exercise-day">
+                            {{ ejercicio.dia }}
+                        </span>
+
+                        <strong>{{ ejercicio.nombre }}</strong>
+
+                        <span>
+                            {{ ejercicio.series }} series ×
+                            {{ ejercicio.repeticiones }} repeticiones
+                        </span>
+
+                        {% if ejercicio.descanso %}
+                            <small>
+                                Descanso: {{ ejercicio.descanso }}
+                            </small>
+                        {% endif %}
+
+                        {% if ejercicio.observaciones %}
+                            <small>
+                                {{ ejercicio.observaciones }}
+                            </small>
+                        {% endif %}
+
+                        {% if ejercicio.video %}
+
+                            <a
+                                href="{{ ejercicio.video }}"
+                                target="_blank"
+                                class="secondary-btn">
+
+                                <i class="fas fa-play"></i>
+                                Ver video
+
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="fas fa-dumbbell"></i>
+            </div>
+
+            <h3>Esta rutina todavía no tiene ejercicios</h3>
+
+            <p>
+                Tu tutor debe agregar los ejercicios correspondientes.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
