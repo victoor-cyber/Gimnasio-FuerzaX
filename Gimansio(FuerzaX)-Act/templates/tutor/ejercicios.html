@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Ejercicios | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">BIBLIOTECA FITNESS</span>
+
+    <h1>Ejercicios</h1>
+
+    <p>
+        Crea y administra los ejercicios disponibles para tus rutinas.
+    </p>
+
+</div>
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Ejercicios registrados</h2>
+            <p>Aquí aparecerán los ejercicios creados.</p>
+        </div>
+
+        <a href="/tutor/ejercicios/nuevo" class="primary-btn">
+
+            <i class="fas fa-plus"></i>
+            Nuevo ejercicio
+
+        </a>
+
+    </div>
+
+    {% if ejercicios %}
+
+    <div class="library-grid">
+
+        {% for ejercicio in ejercicios %}
+
+        <div class="library-card">
+
+            <div class="library-image">
+
+                {% if ejercicio.imagen %}
+
+                <img src="{{ url_for('static', filename='img/ejercicios/' + ejercicio.imagen) }}"
+                    alt="{{ ejercicio.nombre }}">
+
+                {% else %}
+
+                <i class="fas fa-dumbbell"></i>
+
+                {% endif %}
+
+            </div>
+
+            <div class="library-content">
+
+                <span>
+                    {{ ejercicio.grupo_muscular }}
+                </span>
+
+                <h3>
+                    {{ ejercicio.nombre }}
+                </h3>
+
+                <p>
+                    {{ ejercicio.descripcion or "Sin descripción registrada." }}
+                </p>
+
+                <div class="exercise-data">
+
+                    <div class="exercise-actions">
+
+                        <a href="/tutor/ejercicios/{{ ejercicio.id_ejercicio }}/editar" class="secondary-btn">
+
+                            <i class="fas fa-pen"></i>
+                            Editar
+
+                        </a>
+
+                        <a href="/tutor/ejercicios/{{ ejercicio.id_ejercicio }}" class="primary-btn">
+
+                            <i class="fas fa-eye"></i>
+                            Ver
+
+                        </a>
+
+                        <form method="POST" action="/tutor/ejercicios/{{ ejercicio.id_ejercicio }}/eliminar"
+                            class="form-eliminar-ejercicio" data-nombre="{{ ejercicio.nombre }}">
+
+                            <button type="submit" class="btn btn-danger">
+
+                                <i class="fas fa-trash"></i>
+                                Eliminar
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <small>
+                        <strong>Nivel:</strong>
+                        {{ ejercicio.dificultad or "No definido" }}
+                    </small>
+
+                    <small>
+                        <strong>Equipo:</strong>
+                        {{ ejercicio.equipo or "No definido" }}
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            <i class="fas fa-dumbbell"></i>
+        </div>
+
+        <h3>No hay ejercicios registrados</h3>
+
+        <p>
+            Cuando crees un ejercicio, aparecerá aquí.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<script>
+
+    document.querySelectorAll(".form-eliminar-ejercicio").forEach(function (formulario) {
+
+        formulario.addEventListener("submit", function (evento) {
+
+            evento.preventDefault();
+
+            const nombre = formulario.dataset.nombre;
+
+            Swal.fire({
+
+                title: "¿Eliminar ejercicio?",
+
+                text: "Se eliminará \"" + nombre + "\" de forma permanente.",
+
+                icon: "warning",
+
+                showCancelButton: true,
+
+                confirmButtonText: "Sí, eliminar",
+
+                cancelButtonText: "Cancelar",
+
+                confirmButtonColor: "#d90429",
+
+                cancelButtonColor: "#444",
+
+                background: "#181818",
+
+                color: "#ffffff"
+
+            }).then((resultado) => {
+
+                if (resultado.isConfirmed) {
+
+                    formulario.submit();
+
+                }
+
+            });
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Editar Máquina | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        EQUIPAMIENTO
+    </span>
+
+    <h1>Editar Máquina</h1>
+
+    <p>
+        Actualiza la información de la máquina.
+    </p>
+
+</div>
+
+
+<div class="dashboard-panel form-panel">
+
+    <form method="POST" enctype="multipart/form-data" class="settings-form">
+
+
+        <div class="form-grid">
+
+
+            <div class="form-group">
+
+                <label>Nombre</label>
+
+                <input type="text" name="nombre" value="{{ maquina.nombre }}" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Tipo</label>
+
+                <input type="text" name="tipo" value="{{ maquina.tipo or '' }}">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Grupo muscular</label>
+
+                <input type="text" name="grupo_muscular" value="{{ maquina.grupo_muscular or '' }}">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Nueva imagen</label>
+
+                <input type="file" name="imagen" accept=".png,.jpg,.jpeg,.webp">
+
+            </div>
+
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Descripción</label>
+
+            <textarea name="descripcion" rows="6">{{ maquina.descripcion or '' }}</textarea>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <a href="/tutor/maquinas" class="secondary-btn">
+
+                Cancelar
+
+            </a>
+
+            <button type="submit" class="primary-btn">
+
+                <i class="fas fa-save"></i>
+
+                Guardar cambios
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

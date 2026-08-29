@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Crear Plan Alimenticio | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">NUTRICIÓN</span>
+
+    <h1>Crear Plan Alimenticio</h1>
+
+    <p>
+        Registra un nuevo plan alimenticio.
+    </p>
+
+</div>
+
+<div class="dashboard-panel form-panel">
+
+    <form
+        method="POST"
+        action="/tutor/alimentacion/nuevo"
+        class="nutrition-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="nombre">Nombre del plan</label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Ejemplo: Plan de alimentación saludable"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="calorias">Calorías diarias</label>
+
+                <input
+                    type="number"
+                    id="calorias"
+                    name="calorias"
+                    min="0"
+                    placeholder="Cantidad de calorías">
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="descripcion">Descripción</label>
+
+            <textarea
+                id="descripcion"
+                name="descripcion"
+                rows="5"
+                placeholder="Describe las indicaciones generales del plan"></textarea>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a
+                href="/tutor/alimentacion"
+                class="secondary-btn">
+
+                Cancelar
+
+            </a>
+
+            <button
+                type="submit"
+                class="primary-btn">
+
+                <i class="fas fa-save"></i>
+                Guardar plan
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

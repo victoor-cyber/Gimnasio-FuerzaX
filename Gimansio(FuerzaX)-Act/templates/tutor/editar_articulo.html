@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Editar artículo | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        BIBLIOTECA
+    </span>
+
+    <h1>
+        Editar artículo
+    </h1>
+
+    <p>
+        Actualiza la información del artículo.
+    </p>
+
+</div>
+
+
+<div class="dashboard-panel form-panel">
+
+    <form method="POST" class="settings-form">
+
+        <div class="form-group">
+
+            <label>
+                Título
+            </label>
+
+            <input type="text" name="titulo" maxlength="150" value="{{ articulo.titulo }}" required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Categoría
+            </label>
+
+            <input type="text" name="categoria" maxlength="80" value="{{ articulo.categoria or '' }}"
+                placeholder="Ej: Entrenamiento, Alimentación...">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Contenido
+            </label>
+
+            <textarea name="contenido" rows="14" required>{{ articulo.contenido }}</textarea>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <a href="/tutor/articulos" class="secondary-btn">
+                Cancelar
+            </a>
+
+
+            <button type="submit" class="primary-btn">
+
+                <i class="fas fa-save"></i>
+
+                Guardar cambios
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

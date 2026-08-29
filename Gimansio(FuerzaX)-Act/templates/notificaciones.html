@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Notificaciones | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        AVISOS
+    </span>
+
+    <h1>
+        Notificaciones
+    </h1>
+
+    <p>
+        Revisa tus mensajes pendientes.
+    </p>
+
+</div>
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Mensajes sin leer
+            </h2>
+
+            <p>
+                Al abrir una conversación, sus mensajes se marcarán como leídos.
+            </p>
+
+        </div>
+
+    </div>
+
+    {% if notificaciones %}
+
+    <div class="notification-list">
+
+        {% for notificacion in notificaciones %}
+
+        <a href="/mensajes/{{ notificacion.id_remitente }}" class="notification-row">
+
+            <div class="notification-avatar">
+
+                {% if notificacion.nombres %}
+                {{ notificacion.nombres[0] | upper }}
+                {% else %}
+                U
+                {% endif %}
+
+            </div>
+
+            <div class="notification-content">
+
+                <strong>
+                    {{ notificacion.nombres }}
+                    {{ notificacion.apellidos }}
+                </strong>
+
+                <p>
+                    {{ notificacion.contenido }}
+                </p>
+
+                <small>
+                    <i class="far fa-clock"></i>
+                    {{ notificacion.fecha_envio }}
+                </small>
+
+            </div>
+
+            <div class="notification-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            <i class="fas fa-bell-slash"></i>
+        </div>
+
+        <h3>
+            No tienes notificaciones pendientes
+        </h3>
+
+        <p>
+            Los mensajes nuevos aparecerán aquí.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Editar Rutina | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">ENTRENAMIENTO</span>
+
+    <h1>Editar Rutina</h1>
+
+    <p>Actualiza la información general de la rutina.</p>
+
+</div>
+
+<div class="dashboard-panel form-panel">
+
+    <form method="POST" class="routine-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="nombre">Nombre</label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    value="{{ rutina.nombre }}"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="nivel">Nivel</label>
+
+                <select id="nivel" name="nivel" required>
+
+                    {% for nivel in [
+                        "Principiante",
+                        "Intermedio",
+                        "Avanzado"
+                    ] %}
+
+                        <option
+                            value="{{ nivel }}"
+                            {% if rutina.nivel == nivel %}
+                                selected
+                            {% endif %}>
+
+                            {{ nivel }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="objetivo">Objetivo</label>
+
+                <select id="objetivo" name="objetivo" required>
+
+                    {% for objetivo in [
+                        "Perder Grasa",
+                        "Ganar Masa Muscular",
+                        "Definición",
+                        "Resistencia"
+                    ] %}
+
+                        <option
+                            value="{{ objetivo }}"
+                            {% if rutina.objetivo == objetivo %}
+                                selected
+                            {% endif %}>
+
+                            {{ objetivo }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="dias">Días por semana</label>
+
+                <input
+                    type="number"
+                    id="dias"
+                    name="dias"
+                    min="1"
+                    max="7"
+                    value="{{ rutina.dias_semana }}"
+                    required>
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="descripcion">Descripción</label>
+
+            <textarea
+                id="descripcion"
+                name="descripcion"
+                rows="5">{{ rutina.descripcion or "" }}</textarea>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a
+                href="/tutor/rutinas/{{ rutina.id_rutina }}"
+                class="secondary-btn">
+
+                Cancelar
+
+            </a>
+
+            <button type="submit" class="primary-btn">
+
+                <i class="fas fa-save"></i>
+                Guardar cambios
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

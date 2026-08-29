@@ -1,0 +1,184 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: linear-gradient(135deg, #111111, #1a1a1a, #d90429);
+}
+
+.login-box {
+  width: 430px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 20px;
+
+  padding: 40px;
+
+  text-align: center;
+
+  color: white;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+  width: 120px;
+
+  margin-bottom: 20px;
+}
+
+.login-box h2 {
+  font-size: 35px;
+
+  margin-bottom: 10px;
+}
+
+.login-box p {
+  color: #d4d4d4;
+
+  margin-bottom: 30px;
+}
+
+.form-control {
+  height: 55px;
+
+  background: #222;
+
+  border: 1px solid #333;
+
+  color: white;
+}
+
+.form-control:focus {
+  background: #222;
+
+  color: white;
+
+  border-color: #d90429;
+
+  box-shadow: none;
+}
+
+.form-control::placeholder {
+  color: #999;
+}
+
+.btn-danger {
+  height: 55px;
+
+  border-radius: 12px;
+
+  background: #d90429;
+
+  border: none;
+
+  font-weight: bold;
+}
+
+.btn-danger:hover {
+  background: #b40322;
+}
+
+.links {
+  margin-top: 25px;
+
+  display: flex;
+
+  justify-content: space-between;
+}
+
+.links a {
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 14px;
+}
+
+.links a:hover {
+  color: #d90429;
+}
+
+.volver {
+  display: block;
+
+  margin-top: 30px;
+
+  color: #ccc;
+
+  text-decoration: none;
+}
+
+.volver:hover {
+  color: #d90429;
+}
+
+select.form-control {
+  background: #222 !important;
+
+  color: white !important;
+
+  border: 1px solid #333;
+}
+
+select.form-control option {
+  background: #222;
+
+  color: white;
+}
+
+/* MENSAJES DEL LOGIN Y REGISTRO */
+
+.auth-messages {
+  margin-bottom: 18px;
+}
+
+.auth-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 12px 14px;
+  margin-bottom: 10px;
+
+  border-radius: 8px;
+  background: #242424;
+  color: white;
+  font-size: 14px;
+}
+
+.auth-message.success {
+  border-left: 4px solid #22c55e;
+}
+
+.auth-message.error {
+  border-left: 4px solid #d90429;
+}
+
+.auth-message button {
+  border: none;
+  background: transparent;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.auth-message button:hover {
+  color: white;
+}

@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Artículos | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        BIBLIOTECA
+    </span>
+
+    <h1>
+        Artículos
+    </h1>
+
+    <p>
+        Crea contenido informativo para tus aprendices.
+    </p>
+
+</div>
+
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Mis artículos
+            </h2>
+
+            <p>
+                Administra el contenido que compartes con tus aprendices.
+            </p>
+
+        </div>
+
+
+        <a href="/tutor/articulos/nuevo" class="primary-btn">
+
+            <i class="fas fa-plus"></i>
+
+            Nuevo artículo
+
+        </a>
+
+    </div>
+
+
+    {% if articulos %}
+
+    <div class="cards-grid">
+
+        {% for articulo in articulos %}
+
+        <div class="content-card articulo-card">
+
+
+            {% if articulo.categoria %}
+
+            <span class="section-label">
+
+                {{ articulo.categoria }}
+
+            </span>
+
+            {% else %}
+
+            <span class="section-label">
+
+                ARTÍCULO
+
+            </span>
+
+            {% endif %}
+
+
+            <h3>
+                {{ articulo.titulo }}
+            </h3>
+
+
+            <p class="articulo-preview">
+
+                {% if articulo.contenido|length > 180 %}
+
+                {{ articulo.contenido[:180] }}...
+
+                {% else %}
+
+                {{ articulo.contenido }}
+
+                {% endif %}
+
+            </p>
+
+
+            <div class="articulo-date">
+
+                <i class="far fa-calendar"></i>
+
+                {{ articulo.fecha_creacion }}
+
+            </div>
+
+
+            <div class="card-actions">
+
+                <a href="/tutor/articulos/{{ articulo.id_articulo }}/editar" class="secondary-btn">
+
+                    <i class="fas fa-pen"></i>
+
+                    Editar
+
+                </a>
+
+
+                <form method="POST" action="/tutor/articulos/{{ articulo.id_articulo }}/eliminar"
+                    class="form-eliminar-articulo" data-titulo="{{ articulo.titulo }}">
+
+                    <button type="submit" class="btn btn-danger">
+
+                        <i class="fas fa-trash"></i>
+                        Eliminar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+
+            <i class="fas fa-newspaper"></i>
+
+        </div>
+
+        <h3>
+            No tienes artículos
+        </h3>
+
+        <p>
+            Crea tu primer artículo para compartir información con tus aprendices.
+        </p>
+
+        <a href="/tutor/articulos/nuevo" class="primary-btn">
+
+            <i class="fas fa-plus"></i>
+
+            Crear artículo
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<script>
+
+    document.querySelectorAll(".form-eliminar-articulo").forEach(function (formulario) {
+
+        formulario.addEventListener("submit", function (evento) {
+
+            evento.preventDefault();
+
+            const titulo = formulario.dataset.titulo;
+
+            Swal.fire({
+
+                title: "¿Eliminar artículo?",
+
+                text: "Se eliminará \"" + titulo + "\" de forma permanente.",
+
+                icon: "warning",
+
+                showCancelButton: true,
+
+                confirmButtonText: "Sí, eliminar",
+
+                cancelButtonText: "Cancelar",
+
+                confirmButtonColor: "#d90429",
+
+                cancelButtonColor: "#444",
+
+                background: "#181818",
+
+                color: "#ffffff"
+
+            }).then((resultado) => {
+
+                if (resultado.isConfirmed) {
+
+                    formulario.submit();
+
+                }
+
+            });
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}

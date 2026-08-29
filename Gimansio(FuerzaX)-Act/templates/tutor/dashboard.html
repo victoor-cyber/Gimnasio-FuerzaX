@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Dashboard Tutor | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        PANEL DEL TUTOR
+    </span>
+
+    <h1>
+        Bienvenido, {{ nombre }}
+    </h1>
+
+    <p>
+        Gestiona el acompañamiento y progreso de tus aprendices.
+    </p>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- ESTADÍSTICAS -->
+<!-- ========================= -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-users"></i>
+        </div>
+
+        <div>
+            <span>Aprendices</span>
+            <strong>{{ total_aprendices }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-dumbbell"></i>
+        </div>
+
+        <div>
+            <span>Rutinas creadas</span>
+            <strong>{{ total_rutinas }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-chart-line"></i>
+        </div>
+
+        <div>
+            <span>Seguimientos</span>
+            <strong>{{ total_seguimientos }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fas fa-comments"></i>
+        </div>
+
+        <div>
+            <span>Mensajes</span>
+            <strong>{{ total_mensajes }}</strong>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- APRENDICES -->
+<!-- ========================= -->
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Mis aprendices
+            </h2>
+
+            <p>
+                Consulta los aprendices vinculados contigo.
+            </p>
+
+        </div>
+
+
+        <div class="card-actions">
+
+            <a href="/tutor/aprendices" class="secondary-btn">
+                <i class="fas fa-users"></i>
+                Ver todos
+            </a>
+
+
+            <a href="/tutor/historial-vinculaciones" class="secondary-btn">
+                <i class="fas fa-clock-rotate-left"></i>
+                Historial
+            </a>
+
+        </div>
+
+    </div>
+
+
+    {% if aprendices %}
+
+    <div class="learners-list">
+
+        {% for aprendiz in aprendices %}
+
+        <div class="learner-row">
+
+            <div class="learner-avatar">
+
+                {% if aprendiz.nombres %}
+                {{ aprendiz.nombres[0] | upper }}
+                {% else %}
+                A
+                {% endif %}
+
+            </div>
+
+
+            <div class="learner-info">
+
+                <strong>
+
+                    {{ aprendiz.nombres }}
+                    {{ aprendiz.apellidos }}
+
+                </strong>
+
+                <span>
+                    {{ aprendiz.correo }}
+                </span>
+
+            </div>
+
+
+            <a href="/tutor/aprendices/{{ aprendiz.id_usuario }}" class="secondary-btn">
+
+                <i class="fas fa-eye"></i>
+
+                Ver perfil
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            <i class="fas fa-users"></i>
+        </div>
+
+
+        <h3>
+            Aún no tienes aprendices
+        </h3>
+
+
+        <p>
+            Cuando un aprendiz acepte tu invitación,
+            aparecerá aquí.
+        </p>
+
+
+        <div class="card-actions">
+
+            <a href="/tutor/invitar-aprendiz" class="primary-btn">
+
+                <i class="fas fa-user-plus"></i>
+
+                Invitar aprendiz
+
+            </a>
+
+
+            <a href="/tutor/historial-vinculaciones" class="secondary-btn">
+
+                <i class="fas fa-clock-rotate-left"></i>
+
+                Historial
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- ========================= -->
+<!-- ACCESOS RÁPIDOS -->
+<!-- ========================= -->
+
+<div class="quick-actions">
+
+
+    <!-- RUTINAS -->
+
+    <div class="dashboard-panel">
+
+        <div class="quick-icon">
+            <i class="fas fa-dumbbell"></i>
+        </div>
+
+        <h3>
+            Rutinas
+        </h3>
+
+        <p>
+            Crea y administra las rutinas de tus aprendices.
+        </p>
+
+        <a href="/tutor/rutinas" class="primary-btn">
+            Ver rutinas
+        </a>
+
+    </div>
+
+
+    <!-- ALIMENTACIÓN -->
+
+    <div class="dashboard-panel">
+
+        <div class="quick-icon">
+            <i class="fas fa-utensils"></i>
+        </div>
+
+        <h3>
+            Alimentación
+        </h3>
+
+        <p>
+            Gestiona los planes alimenticios.
+        </p>
+
+        <a href="/tutor/alimentacion" class="primary-btn">
+            Ver alimentación
+        </a>
+
+    </div>
+
+
+    <!-- PROGRESO -->
+
+    <div class="dashboard-panel">
+
+        <div class="quick-icon">
+            <i class="fas fa-chart-line"></i>
+        </div>
+
+        <h3>
+            Progreso
+        </h3>
+
+        <p>
+            Consulta los registros de tus aprendices.
+        </p>
+
+        <a href="/tutor/progreso" class="primary-btn">
+            Ver progreso
+        </a>
+
+    </div>
+
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Nuevo artículo | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<span class="section-label">
+    ARTÍCULOS
+</span>
+
+<h1>Nuevo artículo</h1>
+
+<p>
+    Crea contenido educativo para tus aprendices.
+</p>
+
+
+<form method="POST" action="/tutor/articulos/nuevo" class="settings-form">
+
+    <div class="form-grid">
+
+        <div class="form-group">
+
+            <label>Título</label>
+
+            <input type="text" name="titulo" required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Categoría</label>
+
+            <select name="categoria">
+
+                <option value="Entrenamiento">
+                    Entrenamiento
+                </option>
+
+                <option value="Alimentación">
+                    Alimentación
+                </option>
+
+                <option value="Recuperación">
+                    Recuperación
+                </option>
+
+                <option value="Hábitos">
+                    Hábitos
+                </option>
+
+                <option value="General">
+                    General
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label>Contenido</label>
+
+        <textarea name="contenido" rows="12" required></textarea>
+
+    </div>
+
+
+    <div class="form-actions">
+
+        <a href="/tutor/articulos" class="secondary-btn">
+
+            Cancelar
+
+        </a>
+
+        <button type="submit" class="primary-btn">
+
+            <i class="fas fa-paper-plane"></i>
+            Publicar artículo
+
+        </button>
+
+    </div>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,362 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Detalle de Rutina | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        RUTINAS
+    </span>
+
+    <h1>
+        {{ rutina.nombre }}
+    </h1>
+
+    <p>
+        Consulta y administra los ejercicios de esta rutina.
+    </p>
+
+</div>
+
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Información de la rutina
+            </h2>
+
+            <p>
+                Datos generales del plan de entrenamiento.
+            </p>
+
+        </div>
+
+        <div class="card-actions">
+
+            <a href="/tutor/rutinas/{{ rutina.id_rutina }}/editar" class="secondary-btn">
+
+                <i class="fas fa-pen"></i>
+                Editar rutina
+
+            </a>
+
+
+            <a href="/tutor/rutinas/{{ rutina.id_rutina }}/agregar-ejercicio" class="primary-btn">
+
+                <i class="fas fa-plus"></i>
+                Agregar ejercicio
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="profile-data">
+
+        <div>
+
+            <span>
+                Objetivo
+            </span>
+
+            <strong>
+                {{ rutina.objetivo or "No registrado" }}
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                Nivel
+            </span>
+
+            <strong>
+                {{ rutina.nivel or "No registrado" }}
+            </strong>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                Días por semana
+            </span>
+
+            <strong>
+                {{ rutina.dias_semana or "No registrado" }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    {% if rutina.descripcion %}
+
+    <div class="routine-description">
+
+        <span class="section-label">
+            DESCRIPCIÓN
+        </span>
+
+        <p>
+            {{ rutina.descripcion }}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Ejercicios de la rutina
+            </h2>
+
+            <p>
+                Ejercicios organizados por día de entrenamiento.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    {% if ejercicios %}
+
+    <div class="routine-exercises">
+
+        {% for ejercicio in ejercicios %}
+
+        <div class="routine-exercise-card">
+
+            <div class="routine-exercise-header">
+
+                <div>
+
+                    <span class="section-label">
+                        {{ ejercicio.dia }}
+                    </span>
+
+                    <h3>
+                        {{ ejercicio.nombre }}
+                    </h3>
+
+                </div>
+
+
+                {% if ejercicio.grupo_muscular %}
+
+                <span class="exercise-muscle">
+
+                    <i class="fas fa-dumbbell"></i>
+
+                    {{ ejercicio.grupo_muscular }}
+
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="exercise-stats">
+
+
+                <div>
+
+                    <span>
+                        Series
+                    </span>
+
+                    <strong>
+                        {{ ejercicio.series }}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Repeticiones
+                    </span>
+
+                    <strong>
+                        {{ ejercicio.repeticiones }}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Descanso
+                    </span>
+
+                    <strong>
+
+                        {% if ejercicio.descanso %}
+
+                        {{ ejercicio.descanso }}
+
+                        {% else %}
+
+                        No registrado
+
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+            {% if ejercicio.observaciones %}
+
+            <div class="exercise-observations">
+
+                <span>
+                    Observaciones
+                </span>
+
+                <p>
+                    {{ ejercicio.observaciones }}
+                </p>
+
+            </div>
+
+            {% endif %}
+
+
+
+            <div class="card-actions">
+
+
+                <a href="/tutor/rutinas/{{ rutina.id_rutina }}/ejercicios/{{ ejercicio.id_detalle }}/editar"
+                    class="secondary-btn">
+
+                    <i class="fas fa-pen"></i>
+
+                    Editar
+
+                </a>
+
+
+                <form method="POST"
+                    action="/tutor/rutinas/{{ rutina.id_rutina }}/ejercicios/{{ ejercicio.id_detalle }}/eliminar"
+                    onsubmit="return confirm('¿Seguro que deseas quitar este ejercicio de la rutina?');">
+
+                    <button type="submit" class="danger-btn">
+
+                        <i class="fas fa-trash"></i>
+
+                        Quitar
+
+                    </button>
+
+                </form>
+
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+
+            <i class="fas fa-dumbbell"></i>
+
+        </div>
+
+        <h3>
+            Esta rutina no tiene ejercicios
+        </h3>
+
+        <p>
+            Agrega ejercicios para comenzar a estructurar el entrenamiento.
+        </p>
+
+        <a href="/tutor/rutinas/{{ rutina.id_rutina }}/agregar-ejercicio" class="primary-btn">
+
+            <i class="fas fa-plus"></i>
+
+            Agregar ejercicio
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+
+<div class="dashboard-panel danger-zone">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Eliminar rutina
+            </h2>
+
+            <p>
+                Solo podrás eliminarla si no está asignada actualmente a ningún aprendiz.
+            </p>
+
+        </div>
+
+
+        <form method="POST" action="/tutor/rutinas/{{ rutina.id_rutina }}/eliminar"
+            onsubmit="return confirm('¿Seguro que deseas eliminar esta rutina? Esta acción no se puede deshacer.');">
+
+            <button type="submit" class="danger-btn">
+
+                <i class="fas fa-trash"></i>
+
+                Eliminar rutina
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

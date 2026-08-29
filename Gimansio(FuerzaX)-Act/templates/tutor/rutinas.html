@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Mis Rutinas | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">ENTRENAMIENTO</span>
+
+    <h1>Mis Rutinas</h1>
+
+    <p>
+        Crea y administra rutinas para tus aprendices.
+    </p>
+
+</div>
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Rutinas creadas</h2>
+            <p>Aquí aparecerán las rutinas que registres.</p>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+
+            <a href="/tutor/rutinas/nueva" class="primary-btn">
+
+                <i class="fas fa-plus"></i>
+                Nueva rutina
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% if rutinas %}
+
+    <div class="routine-grid">
+
+        {% for rutina in rutinas %}
+
+        <div class="routine-card">
+
+            <div class="routine-icon">
+                <i class="fas fa-dumbbell"></i>
+            </div>
+
+            <h3>{{ rutina.nombre }}</h3>
+
+            <p>{{ rutina.descripcion }}</p>
+
+            <div class="card-actions">
+
+                <a href="/tutor/rutinas/{{ rutina.id_rutina }}" class="secondary-btn">
+
+                    <i class="fas fa-eye"></i>
+                    Ver rutina
+
+                </a>
+
+                <form method="POST" action="/tutor/rutinas/{{ rutina.id_rutina }}/eliminar" class="form-eliminar-rutina"
+                    data-nombre="{{ rutina.nombre }}">
+
+                    <button type="submit" class="btn btn-danger">
+
+                        <i class="fas fa-trash"></i>
+                        Eliminar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            <i class="fas fa-dumbbell"></i>
+        </div>
+
+        <h3>Aún no tienes rutinas</h3>
+
+        <p>
+            Cuando crees una rutina, aparecerá en esta sección.
+        </p>
+
+        <br>
+
+        <a href="/tutor/rutinas/nueva" class="primary-btn">
+
+            <i class="fas fa-plus"></i>
+            Crear mi primera rutina
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<script>
+
+    document.querySelectorAll(".form-eliminar-rutina").forEach(function (formulario) {
+
+        formulario.addEventListener("submit", function (evento) {
+
+            evento.preventDefault();
+
+            const nombre = formulario.dataset.nombre;
+
+            Swal.fire({
+
+                title: "¿Eliminar rutina?",
+
+                text: "Se eliminará " + nombre + " de forma permanente.",
+
+                icon: "warning",
+
+                showCancelButton: true,
+
+                confirmButtonText: "Sí, eliminar",
+
+                cancelButtonText: "Cancelar",
+
+                confirmButtonColor: "#d90429",
+
+                cancelButtonColor: "#444",
+
+                background: "#181818",
+
+                color: "#ffffff"
+
+            }).then((resultado) => {
+
+                if (resultado.isConfirmed) {
+
+                    formulario.submit();
+
+                }
+
+            });
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}

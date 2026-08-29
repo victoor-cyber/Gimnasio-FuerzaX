@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Asignar Plan | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">NUTRICIÓN</span>
+
+    <h1>Asignar Plan Alimenticio</h1>
+
+    <p>
+        Asigna un plan a
+        {{ aprendiz.nombres }} {{ aprendiz.apellidos }}.
+    </p>
+
+</div>
+
+<div class="dashboard-panel form-panel">
+
+    {% if planes %}
+
+        <form method="POST" class="assignment-form">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="id_plan">Plan alimenticio</label>
+
+                    <select id="id_plan" name="id_plan" required>
+
+                        <option value="">
+                            Selecciona un plan
+                        </option>
+
+                        {% for plan in planes %}
+
+                            <option value="{{ plan.id_plan }}">
+                                {{ plan.nombre }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="fecha_inicio">Fecha de inicio</label>
+
+                    <input
+                        type="date"
+                        id="fecha_inicio"
+                        name="fecha_inicio">
+
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a
+                    href="/tutor/aprendices/{{ aprendiz.id_usuario }}"
+                    class="secondary-btn">
+
+                    Cancelar
+
+                </a>
+
+                <button type="submit" class="primary-btn">
+
+                    <i class="fas fa-utensils"></i>
+                    Asignar plan
+
+                </button>
+
+            </div>
+
+        </form>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+
+            <h3>No tienes planes creados</h3>
+
+            <p>
+                Primero debes crear un plan alimenticio.
+            </p>
+
+            <a
+                href="/tutor/alimentacion/nuevo"
+                class="primary-btn">
+
+                Crear plan
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

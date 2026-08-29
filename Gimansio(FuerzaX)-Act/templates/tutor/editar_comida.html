@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Editar comida | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        ALIMENTACIÓN
+    </span>
+
+    <h1>
+        Editar comida
+    </h1>
+
+    <p>
+        Actualiza los datos de esta comida.
+    </p>
+
+</div>
+
+
+<div class="dashboard-panel form-panel">
+
+    <form method="POST" class="settings-form">
+
+        <div class="form-grid">
+
+
+            <div class="form-group">
+
+                <label>
+                    Momento del día
+                </label>
+
+                <select name="momento" required>
+
+                    <option value="Desayuno" {% if comida.momento=="Desayuno" %}selected{% endif %}>
+                        Desayuno
+                    </option>
+
+                    <option value="Media Mañana" {% if comida.momento=="Media Mañana" %}selected{% endif %}>
+                        Media Mañana
+                    </option>
+
+                    <option value="Almuerzo" {% if comida.momento=="Almuerzo" %}selected{% endif %}>
+                        Almuerzo
+                    </option>
+
+                    <option value="Merienda" {% if comida.momento=="Merienda" %}selected{% endif %}>
+                        Merienda
+                    </option>
+
+                    <option value="Cena" {% if comida.momento=="Cena" %}selected{% endif %}>
+                        Cena
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Alimento
+                </label>
+
+                <input type="text" name="alimento" value="{{ comida.alimento }}" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Cantidad
+                </label>
+
+                <input type="text" name="cantidad" value="{{ comida.cantidad or '' }}">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Calorías
+                </label>
+
+                <input type="number" name="calorias" min="0" value="{{ comida.calorias or '' }}">
+
+            </div>
+
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <a href="/tutor/alimentacion/{{ id_plan }}" class="secondary-btn">
+                Cancelar
+            </a>
+
+
+            <button type="submit" class="primary-btn">
+
+                <i class="fas fa-save"></i>
+
+                Guardar cambios
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

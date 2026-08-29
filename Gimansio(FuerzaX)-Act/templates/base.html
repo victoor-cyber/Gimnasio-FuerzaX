@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block titulo %}
+        FuerzaX
+        {% endblock %}
+    </title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo/favicon.png') }}">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+<script>
+
+    window.addEventListener("pageshow", function (evento) {
+
+        const navegacion = performance.getEntriesByType("navigation");
+
+        if (
+            evento.persisted ||
+            (
+                navegacion.length > 0 &&
+                navegacion[0].type === "back_forward"
+            )
+        ) {
+
+            window.location.reload();
+
+        }
+
+    });
+
+</script>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <img src="{{ url_for('static', filename='img/logo/logo.png') }}" alt="Logo FuerzaX">
+
+            <h3>FuerzaX</h3>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            {% if session.get("rol") == "Aprendiz" %}
+
+            <a href="/aprendiz/dashboard">
+                <i class="fas fa-house"></i>
+                <span>Inicio</span>
+            </a>
+
+            <a href="/aprendiz/perfil">
+                <i class="fas fa-user"></i>
+                <span>Mi Perfil</span>
+            </a>
+
+            <a href="/aprendiz/rutinas">
+                <i class="fas fa-dumbbell"></i>
+                <span>Mis Rutinas</span>
+            </a>
+
+            <a href="/aprendiz/alimentacion">
+                <i class="fas fa-utensils"></i>
+                <span>Alimentación</span>
+            </a>
+
+            <a href="/aprendiz/progreso">
+                <i class="fas fa-chart-line"></i>
+                <span>Mi Progreso</span>
+            </a>
+
+            <a href="/aprendiz/biblioteca">
+                <i class="fas fa-book-open"></i>
+                <span>Biblioteca</span>
+            </a>
+
+            <a href="/aprendiz/articulos">
+                <i class="fas fa-newspaper"></i>
+                <span>Artículos</span>
+            </a>
+
+            <a href="/aprendiz/tutor">
+                <i class="fas fa-user-tie"></i>
+                <span>Mi Tutor</span>
+            </a>
+
+            <a href="/aprendiz/mensajes">
+
+                <i class="fas fa-comments"></i>
+
+                <span>Mensajes</span>
+
+                {% if total_mensajes is defined and total_mensajes > 0 %}
+
+                <span class="menu-badge">
+                    {{ total_mensajes }}
+                </span>
+
+                {% endif %}
+
+            </a>
+
+            <a href="/configuracion">
+                <i class="fas fa-gear"></i>
+                <span>Configuración</span>
+            </a>
+
+
+            {% elif session.get("rol") == "Tutor" %}
+
+            <a href="/tutor/dashboard">
+                <i class="fas fa-house"></i>
+                <span>Inicio</span>
+            </a>
+
+            <a href="/tutor/perfil">
+                <i class="fas fa-user"></i>
+                <span>Mi Perfil</span>
+            </a>
+
+            <a href="/tutor/aprendices">
+                <i class="fas fa-users"></i>
+                <span>Mis Aprendices</span>
+            </a>
+
+            <a href="/tutor/rutinas">
+                <i class="fas fa-dumbbell"></i>
+                <span>Rutinas</span>
+            </a>
+
+            <a href="/tutor/alimentacion">
+                <i class="fas fa-utensils"></i>
+                <span>Alimentación</span>
+            </a>
+
+            <a href="/tutor/progreso">
+                <i class="fas fa-chart-line"></i>
+                <span>Seguimiento</span>
+            </a>
+
+            <a href="/tutor/ejercicios">
+                <i class="fas fa-person-running"></i>
+                <span>Ejercicios</span>
+            </a>
+
+            <a href="/tutor/maquinas">
+                <i class="fas fa-gears"></i>
+                <span>Máquinas</span>
+            </a>
+
+            <a href="/tutor/articulos">
+                <i class="fas fa-newspaper"></i>
+                <span>Artículos</span>
+            </a>
+
+            <a href="/tutor/mensajes">
+
+                <i class="fas fa-comments"></i>
+
+                <span>Mensajes</span>
+
+                {% if total_mensajes is defined and total_mensajes > 0 %}
+
+                <span class="menu-badge">
+                    {{ total_mensajes }}
+                </span>
+
+                {% endif %}
+
+            </a>
+
+            <a href="/configuracion">
+                <i class="fas fa-gear"></i>
+                <span>Configuración</span>
+            </a>
+
+            {% endif %}
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="logout-link" id="btnLogout">
+
+                <i class="fas fa-right-from-bracket"></i>
+
+                <span>
+                    Cerrar sesión
+                </span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+
+                <h4>
+                    Panel de Control
+                </h4>
+
+            </div>
+
+
+            <div class="user-area">
+
+                <a href="/notificaciones" class="notification" title="Notificaciones">
+
+                    <i class="fas fa-bell"></i>
+
+                    {% if total_mensajes is defined and total_mensajes > 0 %}
+
+                    <span class="notification-badge">
+                        {{ total_mensajes }}
+                    </span>
+
+                    {% endif %}
+
+                </a>
+
+
+                <div class="user-info">
+
+                    <span>
+                        {{ nombre }}
+                    </span>
+
+                    <small>
+                        {{ session.get("rol") }}
+                    </small>
+
+                </div>
+
+
+                <div class="user-avatar">
+                
+                    {% if foto_usuario %}
+                
+                    <img src="{{ url_for('static', filename='img/perfiles/' ~ foto_usuario) }}" alt="{{ nombre }}">
+                
+                    {% else %}
+                
+                    {{ nombre[0] | upper }}
+                
+                    {% endif %}
+                
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="page-content">
+
+            {% block contenido %}
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+    {% if mensajes %}
+
+    {% for categoria, mensaje in mensajes %}
+
+    <div class="sweetalert-message"
+        data-icon="{{ 'success' if categoria == 'success' else 'error' if categoria == 'error' else 'warning' if categoria == 'warning' else 'info' }}"
+        data-title="{{ '¡Listo!' if categoria == 'success' else 'Error' if categoria == 'error' else 'Atención' if categoria == 'warning' else 'Información' }}"
+        data-message="{{ mensaje | e }}" hidden>
+    </div>
+
+    {% endfor %}
+
+    {% endif %}
+
+    {% endwith %}
+
+
+    <script>
+
+        document.querySelectorAll(".sweetalert-message").forEach(function (alerta) {
+
+            Swal.fire({
+
+                icon: alerta.dataset.icon,
+
+                title: alerta.dataset.title,
+
+                text: alerta.dataset.message,
+
+                confirmButtonText: "Aceptar",
+
+                confirmButtonColor: "#d90429",
+
+                background: "#181818",
+
+                color: "#ffffff",
+
+                allowOutsideClick: false
+
+            });
+
+        });
+
+
+        const btnLogout = document.getElementById("btnLogout");
+
+        if (btnLogout) {
+
+            btnLogout.addEventListener("click", function (evento) {
+
+                evento.preventDefault();
+
+                Swal.fire({
+
+                    title: "¿Cerrar sesión?",
+
+                    text: "Tu sesión actual se cerrará.",
+
+                    icon: "question",
+
+                    showCancelButton: true,
+
+                    confirmButtonText: "Sí, cerrar sesión",
+
+                    cancelButtonText: "Cancelar",
+
+                    confirmButtonColor: "#d90429",
+
+                    cancelButtonColor: "#444",
+
+                    background: "#181818",
+
+                    color: "#ffffff"
+
+                }).then((resultado) => {
+
+                    if (resultado.isConfirmed) {
+
+                        window.location.href = "/logout";
+
+                    }
+
+                });
+
+            });
+
+        }
+
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+
+</html>

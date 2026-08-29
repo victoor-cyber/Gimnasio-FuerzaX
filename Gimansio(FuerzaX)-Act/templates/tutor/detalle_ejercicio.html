@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Detalle del Ejercicio | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">BIBLIOTECA FITNESS</span>
+
+    <h1>{{ ejercicio.nombre }}</h1>
+
+    <p>
+        Información completa del ejercicio.
+    </p>
+
+</div>
+
+<div class="dashboard-panel">
+
+    <div class="exercise-detail">
+
+        <div class="exercise-image">
+
+            {% if ejercicio.imagen %}
+
+                <img
+                    src="{{ url_for('static', filename='img/ejercicios/' + ejercicio.imagen) }}"
+                    alt="{{ ejercicio.nombre }}">
+
+            {% else %}
+
+                <i class="fas fa-dumbbell fa-5x"></i>
+
+            {% endif %}
+
+        </div>
+
+        <div class="exercise-info">
+
+            <h2>{{ ejercicio.nombre }}</h2>
+
+            <p>
+
+                <strong>Grupo muscular:</strong>
+
+                {{ ejercicio.grupo_muscular }}
+
+            </p>
+
+            <p>
+
+                <strong>Dificultad:</strong>
+
+                {{ ejercicio.dificultad }}
+
+            </p>
+
+            <p>
+
+                <strong>Equipo:</strong>
+
+                {{ ejercicio.equipo }}
+
+            </p>
+
+            <p>
+
+                <strong>Series:</strong>
+
+                {{ ejercicio.series }}
+
+            </p>
+
+            <p>
+
+                <strong>Repeticiones:</strong>
+
+                {{ ejercicio.repeticiones }}
+
+            </p>
+
+            <p>
+
+                <strong>Descanso:</strong>
+
+                {{ ejercicio.descanso }}
+
+            </p>
+
+            <hr>
+
+            <h4>Descripción</h4>
+
+            <p>
+
+                {{ ejercicio.descripcion }}
+
+            </p>
+
+            {% if ejercicio.video %}
+
+            <a
+            href="{{ ejercicio.video }}"
+            target="_blank"
+            class="primary-btn">
+
+                Ver Video
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Mensajes | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        COMUNICACIÓN
+    </span>
+
+    <h1>
+        Mensajes
+    </h1>
+
+    <p>
+        Mantén comunicación directa con tu tutor.
+    </p>
+
+</div>
+
+
+<div class="messages-layout">
+
+    <div class="dashboard-panel conversations-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    Mi tutor
+                </h2>
+
+                <p>
+                    Selecciona la conversación para enviar un mensaje.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        {% if conversaciones %}
+
+        <div class="conversation-list">
+
+            {% for conversacion in conversaciones %}
+
+            <a href="/mensajes/{{ conversacion.id_usuario }}" class="conversation-item">
+
+                <div class="learner-avatar">
+
+                    {% if conversacion.nombres %}
+                    {{ conversacion.nombres[0] | upper }}
+                    {% else %}
+                    T
+                    {% endif %}
+
+                </div>
+
+
+                <div class="conversation-info">
+
+                    <strong>
+                        {{ conversacion.nombres }}
+                        {{ conversacion.apellidos }}
+                    </strong>
+
+                    <span>
+                        {{ conversacion.correo }}
+                    </span>
+
+                </div>
+
+
+                <div class="conversation-arrow">
+
+                    <i class="fas fa-chevron-right"></i>
+
+                </div>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+
+                <i class="fas fa-comments"></i>
+
+            </div>
+
+            <h3>
+                No tienes conversaciones
+            </h3>
+
+            <p>
+                Cuando tengas un tutor vinculado,
+                podrás comunicarte con él desde aquí.
+            </p>
+
+            <a href="/aprendiz/tutor" class="secondary-btn">
+
+                <i class="fas fa-user-tie"></i>
+
+                Ver mi tutor
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="dashboard-panel chat-panel">
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+
+                <i class="fas fa-message"></i>
+
+            </div>
+
+            <h3>
+                Selecciona una conversación
+            </h3>
+
+            <p>
+                Elige tu tutor para abrir el chat.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

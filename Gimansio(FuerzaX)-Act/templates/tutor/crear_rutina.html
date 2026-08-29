@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Crear Rutina | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">ENTRENAMIENTO</span>
+
+    <h1>Crear Rutina</h1>
+
+    <p>
+        Registra una nueva rutina para asignarla posteriormente a un aprendiz.
+    </p>
+
+</div>
+
+<div class="dashboard-panel form-panel">
+
+    <form
+        method="POST"
+        action="/tutor/rutinas/nueva"
+        class="routine-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="nombre">Nombre de la rutina</label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Ejemplo: Rutina de fuerza"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="nivel">Nivel</label>
+
+                <select id="nivel" name="nivel" required>
+
+                    <option value="">Selecciona un nivel</option>
+
+                    <option value="Principiante">
+                        Principiante
+                    </option>
+
+                    <option value="Intermedio">
+                        Intermedio
+                    </option>
+
+                    <option value="Avanzado">
+                        Avanzado
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="objetivo">Objetivo</label>
+
+                <select id="objetivo" name="objetivo" required>
+                    <option value="">Selecciona un objetivo</option>
+                    <option value="Perder Grasa">Perder grasa</option>
+                    <option value="Ganar Masa Muscular">Ganar masa muscular</option>
+                    <option value="Definición">Definición muscular</option>
+                    <option value="Resistencia">Resistencia física</option>
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="dias">Días por semana</label>
+
+                <input
+                    type="number"
+                    id="dias"
+                    name="dias"
+                    min="1"
+                    max="7"
+                    placeholder="Cantidad de días"
+                    required>
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="descripcion">
+                Descripción
+            </label>
+
+            <textarea
+                id="descripcion"
+                name="descripcion"
+                rows="5"
+                placeholder="Describe el propósito de la rutina"></textarea>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a
+                href="/tutor/rutinas"
+                class="secondary-btn">
+
+                Cancelar
+
+            </a>
+
+            <button
+                type="submit"
+                class="primary-btn">
+
+                <i class="fas fa-save"></i>
+
+                Guardar rutina
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

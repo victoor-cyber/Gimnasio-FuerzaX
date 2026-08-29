@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Invitar Aprendiz | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">VINCULACIÓN</span>
+
+    <h1>Invitar Aprendiz</h1>
+
+    <p>
+        Busca un aprendiz registrado mediante su correo.
+    </p>
+
+</div>
+
+<div class="dashboard-panel invite-panel">
+
+    {% if mensaje %}
+
+        <div class="system-message">
+            {{ mensaje }}
+        </div>
+
+    {% endif %}
+
+    <form
+        method="POST"
+        action="/tutor/invitar-aprendiz"
+        class="invite-form">
+
+        <div class="form-group">
+
+            <label for="correo">Correo del aprendiz</label>
+
+            <input
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="aprendiz@correo.com"
+                required>
+
+        </div>
+
+        <button type="submit" class="primary-btn">
+
+            <i class="fas fa-paper-plane"></i>
+            Enviar invitación
+
+        </button>
+
+    </form>
+
+</div>
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Invitaciones enviadas</h2>
+            <p>Consulta el estado de tus invitaciones.</p>
+        </div>
+
+    </div>
+
+    {% if invitaciones %}
+
+        <div class="invitation-list">
+
+            {% for invitacion in invitaciones %}
+
+                <div class="invitation-row">
+
+                    <div class="invitation-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+
+                    <div class="invitation-info">
+
+                        <strong>
+                            {{ invitacion.nombres }}
+                            {{ invitacion.apellidos }}
+                        </strong>
+
+                        <span>{{ invitacion.correo }}</span>
+
+                    </div>
+
+                    <span class="estado {{ invitacion.estado | lower }}">
+                        {{ invitacion.estado }}
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="fas fa-envelope-open"></i>
+            </div>
+
+            <h3>No has enviado invitaciones</h3>
+
+            <p>
+                Las invitaciones aparecerán en esta sección.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

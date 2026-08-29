@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+{{ articulo.titulo }} | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<a href="/aprendiz/articulos" class="secondary-btn">
+
+    <i class="fas fa-arrow-left"></i>
+    Volver
+
+</a>
+
+
+<div class="article-detail">
+
+    <span class="section-label">
+
+        {{ articulo.categoria or 'General' }}
+
+    </span>
+
+
+    <h1>
+        {{ articulo.titulo }}
+    </h1>
+
+
+    <p>
+
+        Por
+        {{ articulo.nombre_tutor }}
+        {{ articulo.apellido_tutor }}
+
+    </p>
+
+
+    <hr>
+
+
+    <div class="article-content">
+
+        {{ articulo.contenido | e | replace('\n', '<br>') | safe }}
+
+    </div>
+
+</div>
+
+{% endblock %}

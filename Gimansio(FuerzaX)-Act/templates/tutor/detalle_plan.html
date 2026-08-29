@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Detalle del Plan | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        ALIMENTACIÓN
+    </span>
+
+    <h1>
+        {{ plan.nombre }}
+    </h1>
+
+    <p>
+        Consulta y administra las comidas de este plan alimenticio.
+    </p>
+
+</div>
+
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Información del plan
+            </h2>
+
+            <p>
+                Datos generales del plan de alimentación.
+            </p>
+
+        </div>
+
+
+        <div class="card-actions">
+
+            <a href="/tutor/alimentacion/{{ plan.id_plan }}/editar" class="secondary-btn">
+
+                <i class="fas fa-pen"></i>
+                Editar plan
+
+            </a>
+
+
+            <a href="/tutor/alimentacion/{{ plan.id_plan }}/agregar-comida" class="primary-btn">
+
+                <i class="fas fa-plus"></i>
+                Agregar comida
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="profile-data">
+
+        <div>
+
+            <span>
+                Calorías
+            </span>
+
+            <strong>
+
+                {% if plan.calorias %}
+                {{ plan.calorias }} kcal
+                {% else %}
+                No registradas
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    {% if plan.descripcion %}
+
+    <div class="routine-description">
+
+        <span class="section-label">
+            DESCRIPCIÓN
+        </span>
+
+        <p>
+            {{ plan.descripcion }}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Comidas del plan
+            </h2>
+
+            <p>
+                Alimentos organizados por momento del día.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    {% if comidas %}
+
+    <div class="meal-list">
+
+        {% for comida in comidas %}
+
+        <div class="meal-card">
+
+            <div class="meal-header">
+
+                <div>
+
+                    <span class="section-label">
+                        {{ comida.momento }}
+                    </span>
+
+                    <h3>
+                        {{ comida.alimento }}
+                    </h3>
+
+                </div>
+
+                {% if comida.calorias %}
+
+                <span class="meal-calories">
+
+                    <i class="fas fa-fire"></i>
+
+                    {{ comida.calorias }} kcal
+
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="meal-info">
+
+                <div>
+
+                    <span>
+                        Cantidad
+                    </span>
+
+                    <strong>
+
+                        {% if comida.cantidad %}
+                        {{ comida.cantidad }}
+                        {% else %}
+                        No registrada
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-actions">
+
+                <a href="/tutor/alimentacion/{{ plan.id_plan }}/comidas/{{ comida.id_comida }}/editar"
+                    class="secondary-btn">
+
+                    <i class="fas fa-pen"></i>
+                    Editar
+
+                </a>
+
+
+                <form method="POST"
+                    action="/tutor/alimentacion/{{ plan.id_plan }}/comidas/{{ comida.id_comida }}/eliminar"
+                    onsubmit="return confirm('¿Seguro que deseas eliminar esta comida del plan?');">
+
+                    <button type="submit" class="danger-btn">
+
+                        <i class="fas fa-trash"></i>
+                        Eliminar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+
+            <i class="fas fa-utensils"></i>
+
+        </div>
+
+        <h3>
+            Este plan todavía no tiene comidas
+        </h3>
+
+        <p>
+            Agrega alimentos para comenzar a estructurar el plan.
+        </p>
+
+        <a href="/tutor/alimentacion/{{ plan.id_plan }}/agregar-comida" class="primary-btn">
+
+            <i class="fas fa-plus"></i>
+
+            Agregar comida
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<div class="dashboard-panel danger-zone">
+
+    <div class="panel-header">
+
+        <div>
+
+            <h2>
+                Eliminar plan
+            </h2>
+
+            <p>
+                Elimina este plan si ya no será utilizado.
+            </p>
+
+        </div>
+
+
+        <form method="POST" action="/tutor/alimentacion/{{ plan.id_plan }}/eliminar"
+            onsubmit="return confirm('¿Seguro que deseas eliminar este plan? Esta acción no se puede deshacer.');">
+
+            <button type="submit" class="danger-btn">
+
+                <i class="fas fa-trash"></i>
+
+                Eliminar plan
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Editar Perfil | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        MI PERFIL
+    </span>
+
+    <h1>Editar perfil</h1>
+
+    <p>
+        Actualiza tu información personal y foto de perfil.
+    </p>
+
+</div>
+
+
+<div class="dashboard-panel">
+
+    <form method="POST" enctype="multipart/form-data" class="settings-form">
+
+
+        <div class="profile-photo-editor">
+
+            <div class="tutor-profile-avatar">
+
+                {% if tutor.foto_perfil %}
+
+                <img src="{{ url_for(
+                            'static',
+                            filename='img/perfiles/' ~ tutor.foto_perfil
+                        ) }}" alt="Foto de perfil">
+
+                {% else %}
+
+                <span>
+                    {{ tutor.nombres[0] | upper }}
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <div>
+
+                <label for="foto_perfil">
+                    Foto de perfil
+                </label>
+
+                <input type="file" id="foto_perfil" name="foto_perfil" accept=".png,.jpg,.jpeg,.webp">
+
+                <small>
+                    PNG, JPG, JPEG o WEBP.
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Nombres</label>
+
+                <input type="text" name="nombres" value="{{ tutor.nombres }}" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Apellidos</label>
+
+                <input type="text" name="apellidos" value="{{ tutor.apellidos }}" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Correo</label>
+
+                <input type="email" value="{{ tutor.correo }}" disabled>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Teléfono</label>
+
+                <input type="text" name="telefono" value="{{ tutor.telefono or '' }}">
+
+            </div>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <a href="/tutor/perfil" class="secondary-btn">
+                Cancelar
+            </a>
+
+
+            <button type="submit" class="primary-btn">
+
+                <i class="fas fa-save"></i>
+
+                Guardar cambios
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

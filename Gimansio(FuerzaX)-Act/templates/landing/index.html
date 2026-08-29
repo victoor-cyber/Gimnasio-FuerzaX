@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FuerzaX | Entrena Inteligente</title>
+
+    <link rel="icon" href="{{ url_for('static', filename='img/logo/favicon.png') }}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+
+</head>
+
+<body>
+
+
+    <!-- ===================================== -->
+    <!-- NAVBAR -->
+    <!-- ===================================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="#inicio">
+
+                <img src="{{ url_for('static', filename='img/logo/logo.png') }}" alt="FuerzaX">
+
+                <span>FuerzaX</span>
+
+            </a>
+
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">
+                            Inicio
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nosotros">
+                            Nosotros
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#servicios">
+                            Servicios
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#biblioteca">
+                            Biblioteca
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">
+                            Contacto
+                        </a>
+                    </li>
+
+                </ul>
+
+
+                <a href="/login" class="btn btn-danger ms-lg-4">
+
+                    Iniciar Sesión
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ===================================== -->
+    <!-- HERO -->
+    <!-- ===================================== -->
+
+    <section class="hero" id="inicio">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6" data-aos="fade-right">
+
+                    <span class="hero-label">
+                        ENTRENA · PROGRESA · EVOLUCIONA
+                    </span>
+
+                    <h1>
+                        Lleva tu entrenamiento
+                        <span>al siguiente nivel.</span>
+                    </h1>
+
+                    <p>
+                        FuerzaX reúne entrenamiento, alimentación,
+                        progreso físico y acompañamiento personalizado
+                        en una sola plataforma.
+                    </p>
+
+
+                    <div class="hero-buttons">
+
+                        <a href="/registro" class="btn btn-danger btn-lg">
+
+                            <i class="fas fa-bolt"></i>
+                            Comenzar ahora
+
+                        </a>
+
+                        <a href="#nosotros" class="btn btn-outline-light btn-lg">
+
+                            Conocer FuerzaX
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="hero-benefits">
+
+                        <div>
+                            <i class="fas fa-check"></i>
+                            Rutinas
+                        </div>
+
+                        <div>
+                            <i class="fas fa-check"></i>
+                            Alimentación
+                        </div>
+
+                        <div>
+                            <i class="fas fa-check"></i>
+                            Seguimiento
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-6" data-aos="fade-left">
+
+                    <div class="hero-visual">
+
+                        <i class="fas fa-dumbbell"></i>
+
+                        <h3>FuerzaX</h3>
+
+                        <p>
+                            Tu entrenamiento.
+                            Tu progreso.
+                            Tu evolución.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ===================================== -->
+    <!-- NOSOTROS -->
+    <!-- ===================================== -->
+
+    <section id="nosotros">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span>CONÓCENOS</span>
+
+                <h2>¿Qué es FuerzaX?</h2>
+
+                <p>
+                    Una plataforma creada para facilitar
+                    el acompañamiento entre tutores y aprendices.
+                </p>
+
+            </div>
+
+
+            <div class="row align-items-center g-5">
+
+
+                <div class="col-lg-6" data-aos="fade-right">
+
+                    <div class="about-visual">
+
+                        <i class="fas fa-person-running"></i>
+
+                        <h3>
+                            Evoluciona con un plan
+                        </h3>
+
+                        <p>
+                            Entrena de manera organizada y lleva
+                            el control de tu proceso.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-6" data-aos="fade-left">
+
+                    <span class="section-label">
+                        UNA PLATAFORMA COMPLETA
+                    </span>
+
+                    <h3 class="about-title">
+                        Todo tu proceso fitness en un solo lugar.
+                    </h3>
+
+                    <p class="about-text">
+
+                        FuerzaX permite organizar rutinas,
+                        planes de alimentación, progreso físico
+                        y comunicación entre tutor y aprendiz.
+
+                    </p>
+
+                    <p class="about-text">
+
+                        Cada usuario cuenta con herramientas
+                        diferentes según su rol, permitiendo
+                        mantener un acompañamiento organizado.
+
+                    </p>
+
+
+                    <div class="row g-3 mt-3">
+
+                        <div class="col-md-6">
+
+                            <div class="info-card">
+
+                                <i class="fas fa-dumbbell"></i>
+
+                                <h5>Rutinas</h5>
+
+                                <p>
+                                    Entrenamientos organizados
+                                    según cada proceso.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="info-card">
+
+                                <i class="fas fa-utensils"></i>
+
+                                <h5>Alimentación</h5>
+
+                                <p>
+                                    Planes alimenticios asignados
+                                    por el tutor.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="info-card">
+
+                                <i class="fas fa-chart-line"></i>
+
+                                <h5>Progreso</h5>
+
+                                <p>
+                                    Registro de medidas y evolución
+                                    física.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="info-card">
+
+                                <i class="fas fa-user-tie"></i>
+
+                                <h5>Tutores</h5>
+
+                                <p>
+                                    Acompañamiento y comunicación
+                                    directa.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ===================================== -->
+    <!-- SERVICIOS -->
+    <!-- ===================================== -->
+
+    <section id="servicios">
+
+        <div class="container">
+
+
+            <div class="section-heading">
+
+                <span>LO QUE OFRECEMOS</span>
+
+                <h2>Nuestros Servicios</h2>
+
+                <p>
+                    Herramientas pensadas para organizar
+                    y acompañar todo el proceso de entrenamiento.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="servicio-card" data-aos="zoom-in">
+
+                        <i class="fas fa-dumbbell"></i>
+
+                        <h4>Rutinas</h4>
+
+                        <p>
+                            El tutor puede crear y asignar rutinas
+                            con ejercicios específicos.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="servicio-card" data-aos="zoom-in">
+
+                        <i class="fas fa-utensils"></i>
+
+                        <h4>Alimentación</h4>
+
+                        <p>
+                            Organización de planes alimenticios
+                            asociados al proceso del aprendiz.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="servicio-card" data-aos="zoom-in">
+
+                        <i class="fas fa-chart-line"></i>
+
+                        <h4>Seguimiento</h4>
+
+                        <p>
+                            Registro de peso y medidas corporales
+                            para consultar la evolución.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="servicio-card" data-aos="zoom-in">
+
+                        <i class="fas fa-user-tie"></i>
+
+                        <h4>Tutor Personal</h4>
+
+                        <p>
+                            Los aprendices pueden vincularse
+                            con un tutor registrado.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="servicio-card" data-aos="zoom-in">
+
+                        <i class="fas fa-comments"></i>
+
+                        <h4>Mensajería</h4>
+
+                        <p>
+                            Comunicación directa entre
+                            tutor y aprendiz.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="servicio-card" data-aos="zoom-in">
+
+                        <i class="fas fa-book-open"></i>
+
+                        <h4>Biblioteca Fitness</h4>
+
+                        <p>
+                            Consulta ejercicios y equipamiento
+                            relacionado con tus entrenamientos.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ===================================== -->
+    <!-- BIBLIOTECA -->
+    <!-- ===================================== -->
+
+    <section id="biblioteca">
+
+        <div class="container">
+
+
+            <div class="section-heading">
+
+                <span>APRENDE Y ENTRENA</span>
+
+                <h2>Biblioteca Fitness</h2>
+
+                <p>
+                    Conoce algunos de los principales grupos
+                    musculares trabajados durante el entrenamiento.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="musculo-card">
+
+                        <div class="musculo-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+
+                        <h4>Pecho</h4>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="musculo-card">
+
+                        <div class="musculo-icon">
+                            <i class="fas fa-person"></i>
+                        </div>
+
+                        <h4>Espalda</h4>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="musculo-card">
+
+                        <div class="musculo-icon">
+                            <i class="fas fa-person-running"></i>
+                        </div>
+
+                        <h4>Piernas</h4>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="musculo-card">
+
+                        <div class="musculo-icon">
+                            <i class="fas fa-heart-pulse"></i>
+                        </div>
+
+                        <h4>Cardio</h4>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="biblioteca-action">
+
+                <p>
+                    La biblioteca completa está disponible
+                    para usuarios registrados.
+                </p>
+
+                <a href="/registro" class="btn btn-danger">
+
+                    Crear cuenta
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ===================================== -->
+    <!-- CTA -->
+    <!-- ===================================== -->
+
+    <section class="cta-section">
+
+        <div class="container">
+
+            <div class="cta-box">
+
+                <div>
+
+                    <span>EMPIEZA HOY</span>
+
+                    <h2>
+                        Tu evolución comienza con una decisión.
+                    </h2>
+
+                    <p>
+                        Crea tu cuenta como Tutor o Aprendiz
+                        y comienza a utilizar FuerzaX.
+                    </p>
+
+                </div>
+
+                <a href="/registro" class="btn btn-danger btn-lg">
+
+                    Crear cuenta
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ===================================== -->
+    <!-- CONTACTO -->
+    <!-- ===================================== -->
+
+    <section id="contacto">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span>CONTACTO</span>
+
+                <h2>Contáctanos</h2>
+
+                <p>
+                    ¿Tienes alguna pregunta sobre FuerzaX?
+                    Escríbenos.
+                </p>
+
+            </div>
+
+
+            <div class="row g-5">
+
+
+                <div class="col-lg-5">
+
+                    <div class="contact-box">
+
+                        <h3>
+                            ¿Tienes alguna duda?
+                        </h3>
+
+                        <p>
+                            Estamos disponibles para ayudarte
+                            con información sobre la plataforma.
+                        </p>
+
+
+                        <div class="contact-info">
+
+                            <p>
+                                <i class="fas fa-envelope"></i>
+
+                                contacto@fuerzax.com
+                            </p>
+
+                            <p>
+                                <i class="fas fa-location-dot"></i>
+
+                                Colombia
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-7">
+
+                    <div class="contact-form-box">
+
+                        <form
+                            method="POST"
+                            action="/contacto">
+
+                            <input
+                                type="text"
+                                name="nombre"
+                                class="form-control mb-3"
+                                placeholder="Nombre"
+                                required>
+
+                            <input
+                                type="email"
+                                name="correo"
+                                class="form-control mb-3"
+                                placeholder="Correo"
+                                required>
+
+                            <textarea
+                                name="mensaje"
+                                class="form-control mb-3"
+                                rows="5"
+                                placeholder="Mensaje"
+                                required></textarea>
+
+                            <button
+                                type="submit"
+                                class="btn btn-danger w-100">
+
+                                <i class="fas fa-paper-plane"></i>
+
+                                Enviar mensaje
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ===================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================== -->
+
+    <footer>
+
+        <div class="container">
+
+
+            <div class="footer-brand">
+
+                <img src="{{ url_for('static', filename='img/logo/logo.png') }}" alt="FuerzaX">
+
+                <h3>FuerzaX</h3>
+
+                <p>
+                    Entrena inteligente. Evoluciona siempre.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="#inicio">Inicio</a>
+
+                <a href="#nosotros">Nosotros</a>
+
+                <a href="#servicios">Servicios</a>
+
+                <a href="#biblioteca">Biblioteca</a>
+
+                <a href="#contacto">Contacto</a>
+
+            </div>
+
+
+            <hr>
+
+
+            <p class="copyright">
+
+                © 2026 FuerzaX |
+                Todos los derechos reservados.
+
+            </p>
+
+
+        </div>
+
+    </footer>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js">
+    </script>
+
+    <script>
+
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+    </script>
+
+
+</body>
+{% with mensajes = get_flashed_messages(with_categories=true) %}
+
+{% if mensajes %}
+
+<div class="landing-messages">
+
+    {% for categoria, mensaje in mensajes %}
+
+    <div class="landing-message {{ categoria }}">
+
+        {{ mensaje }}
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+{% endwith %}
+
+
+
+
+</html>

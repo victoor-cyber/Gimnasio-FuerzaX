@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Editar progreso | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        MI PROGRESO
+    </span>
+
+    <h1>
+        Editar registro
+    </h1>
+
+    <p>
+        Actualiza tus medidas físicas.
+    </p>
+
+</div>
+
+
+<div class="dashboard-panel form-panel">
+
+    <form method="POST" class="settings-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Fecha</label>
+
+                <input type="date" name="fecha" value="{{ progreso.fecha }}" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Peso (kg)</label>
+
+                <input type="number" name="peso" step="0.01" min="0" value="{{ progreso.peso or '' }}">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Cintura (cm)</label>
+
+                <input type="number" name="cintura" step="0.01" min="0" value="{{ progreso.cintura or '' }}">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Pecho (cm)</label>
+
+                <input type="number" name="pecho" step="0.01" min="0" value="{{ progreso.pecho or '' }}">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Brazo (cm)</label>
+
+                <input type="number" name="brazo" step="0.01" min="0" value="{{ progreso.brazo or '' }}">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Pierna (cm)</label>
+
+                <input type="number" name="pierna" step="0.01" min="0" value="{{ progreso.pierna or '' }}">
+
+            </div>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <a href="/aprendiz/progreso" class="secondary-btn">
+                Cancelar
+            </a>
+
+
+            <button type="submit" class="primary-btn">
+
+                <i class="fas fa-save"></i>
+
+                Guardar cambios
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

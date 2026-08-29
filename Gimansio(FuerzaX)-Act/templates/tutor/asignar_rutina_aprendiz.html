@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Asignar Rutina | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">ENTRENAMIENTO</span>
+
+    <h1>Asignar Rutina</h1>
+
+    <p>
+        Asigna una rutina a
+        {{ aprendiz.nombres }} {{ aprendiz.apellidos }}.
+    </p>
+
+</div>
+
+<div class="dashboard-panel form-panel">
+
+    {% if rutinas %}
+
+        <form method="POST" class="assignment-form">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="id_rutina">Rutina</label>
+
+                    <select
+                        id="id_rutina"
+                        name="id_rutina"
+                        required>
+
+                        <option value="">
+                            Selecciona una rutina
+                        </option>
+
+                        {% for rutina in rutinas %}
+
+                            <option value="{{ rutina.id_rutina }}">
+                                {{ rutina.nombre }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="fecha_inicio">Fecha de inicio</label>
+
+                    <input
+                        type="date"
+                        id="fecha_inicio"
+                        name="fecha_inicio">
+
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a
+                    href="/tutor/aprendices/{{ aprendiz.id_usuario }}"
+                    class="secondary-btn">
+
+                    Cancelar
+
+                </a>
+
+                <button type="submit" class="primary-btn">
+
+                    <i class="fas fa-user-check"></i>
+                    Asignar rutina
+
+                </button>
+
+            </div>
+
+        </form>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="fas fa-dumbbell"></i>
+            </div>
+
+            <h3>No tienes rutinas creadas</h3>
+
+            <p>
+                Primero debes crear una rutina.
+            </p>
+
+            <a
+                href="/tutor/rutinas/nueva"
+                class="primary-btn">
+
+                Crear rutina
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Máquinas | FuerzaX
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-header">
+
+    <span class="section-label">
+        EQUIPAMIENTO
+    </span>
+
+    <h1>Máquinas</h1>
+
+    <p>
+        Administra las máquinas y equipos disponibles para tus entrenamientos.
+    </p>
+
+</div>
+
+<div class="dashboard-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Mis máquinas</h2>
+
+            <p>
+                Aquí puedes registrar y administrar tu equipamiento.
+            </p>
+        </div>
+
+        <a href="/tutor/maquinas/nueva" class="primary-btn">
+            <i class="fas fa-plus"></i>
+            Nueva máquina
+        </a>
+
+    </div>
+
+    {% if maquinas %}
+
+    <div class="cards-grid">
+
+        {% for maquina in maquinas %}
+
+        <div class="content-card maquina-card">
+
+            {% if maquina.imagen %}
+
+            <div class="maquina-imagen">
+
+                <img src="{{ url_for('static', filename='img/maquinas/' ~ maquina.imagen) }}"
+                    alt="{{ maquina.nombre }}">
+
+            </div>
+
+            {% else %}
+
+            <div class="maquina-imagen maquina-sin-imagen">
+
+                <i class="fas fa-dumbbell"></i>
+
+            </div>
+
+            {% endif %}
+
+            <div class="maquina-contenido">
+
+                <span class="section-label">
+                    {{ maquina.tipo or 'EQUIPAMIENTO' }}
+                </span>
+
+                <h3>
+                    {{ maquina.nombre }}
+                </h3>
+
+                {% if maquina.grupo_muscular %}
+
+                <p class="maquina-grupo">
+
+                    <i class="fas fa-person-running"></i>
+
+                    {{ maquina.grupo_muscular }}
+
+                </p>
+
+                {% endif %}
+
+                <p class="maquina-descripcion">
+
+                    {{ maquina.descripcion or "Sin descripción registrada." }}
+
+                </p>
+
+                <div class="card-actions">
+
+                    <a href="/tutor/maquinas/{{ maquina.id_maquina }}/editar" class="secondary-btn">
+
+                        <i class="fas fa-pen"></i>
+                        Editar
+
+                    </a>
+
+                    <form method="POST" action="/tutor/maquinas/{{ maquina.id_maquina }}/eliminar"
+                        class="form-eliminar-maquina" data-nombre="{{ maquina.nombre }}">
+
+                        <button type="submit" class="btn btn-danger">
+
+                            <i class="fas fa-trash"></i>
+                            Eliminar
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            <i class="fas fa-dumbbell"></i>
+        </div>
+
+        <h3>
+            No tienes máquinas registradas
+        </h3>
+
+        <p>
+            Registra tu primera máquina para comenzar a organizar tu equipamiento.
+        </p>
+
+        <a href="/tutor/maquinas/nueva" class="primary-btn">
+
+            <i class="fas fa-plus"></i>
+            Registrar máquina
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script>
+
+    document.querySelectorAll(".form-eliminar-maquina").forEach(function (formulario) {
+
+        formulario.addEventListener("submit", function (evento) {
+
+            evento.preventDefault();
+
+            const nombre = formulario.dataset.nombre;
+
+            Swal.fire({
+
+                title: "¿Eliminar máquina?",
+
+                text: "Se eliminará \"" + nombre + "\" de forma permanente.",
+
+                icon: "warning",
+
+                showCancelButton: true,
+
+                confirmButtonText: "Sí, eliminar",
+
+                cancelButtonText: "Cancelar",
+
+                confirmButtonColor: "#d90429",
+
+                cancelButtonColor: "#444",
+
+                background: "#181818",
+
+                color: "#ffffff"
+
+            }).then((resultado) => {
+
+                if (resultado.isConfirmed) {
+
+                    formulario.submit();
+
+                }
+
+            });
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}
